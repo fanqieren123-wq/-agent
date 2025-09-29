@@ -625,7 +625,7 @@ def pmc_research_agent():
         
         # 检查是否需要调用工具
         if 'tool_calls' in message:
-            # 执行工具调用
+            # 执行工具调用  
             tool_call = message['tool_calls'][0]
             function_name = tool_call['function']['name']
             arguments = json.loads(tool_call['function']['arguments'])
