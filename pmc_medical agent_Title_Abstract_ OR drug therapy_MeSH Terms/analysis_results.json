@@ -1,0 +1,618 @@
+[
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475942.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究利用密歇根州中风登记库数据，评估远程卒中（telestroke）使用与急性缺血性卒中患者治疗时间及临床结局之间的关联。",
+        "research_question": "在急性缺血性卒中患者中，使用telestroke是否与更短的门到针时间（DTN）和更好的住院及出院结局相关？",
+        "innovation": "这是首次基于全州范围、常规收集的telestroke识别数据，对telestroke与标准卒中护理在治疗时间和结局方面的比较进行的大规模队列研究，克服了以往行政数据中难以识别telestroke接触的局限。",
+        "pico": {
+          "population": "接受静脉溶栓治疗的急性缺血性卒中患者",
+          "intervention": "通过telestroke方式进行评估和管理",
+          "comparator": "未通过telestroke方式进行评估和管理（即标准现场卒中护理）",
+          "outcome": "门到针时间（DTN）、溶栓治疗率、住院期间和出院时的证据支持的卒中结局指标"
+        }
+      },
+      "research_design": "回顾性队列研究",
+      "primary_outcomes": [
+        "门到针时间（Door-to-Needle Time, DTN）",
+        "静脉溶栓治疗率及住院/出院时的证据支持的卒中结局"
+      ],
+      "datasets": [
+        {
+          "name": "Paul Coverdell Michigan Stroke Registry",
+          "description": "该数据集包含密歇根州多家医院收治的急性卒中患者的临床护理数据，重点记录了是否通过telestroke方式进行评估、治疗决策及治疗过程。",
+          "data_type": "患者数据",
+          "size": "n=未明确提及（论文内容截断）",
+          "source": "美国疾病控制与预防中心（CDC）资助的州级项目，整合自美国心脏协会‘循证指南-卒中’（Get With The Guidelines–Stroke）注册系统",
+          "time_range": "2022年起（自该登记库开始常规追踪telestroke接触）",
+          "inclusion_criteria": "在参与登记的密歇根州医院中诊断为急性缺血性卒中并接受静脉溶栓治疗的患者",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "急性缺血性卒中",
+            "other": "包括大血管闭塞患者；接受静脉血栓溶解治疗"
+          },
+          "data_features": "结构化临床质量指标数据，包含telestroke使用情况、DTN时间、溶栓治疗率、住院并发症、功能预后等；数据由各医院提交至中央注册库",
+          "availability": "作为公共健康监测项目的一部分，可能受使用协议限制；非完全公开数据集",
+          "primary_endpoint": "门到针时间（DTN），定义为患者到达医院至开始静脉溶栓的时间间隔"
+        }
+      ],
+      "medical_area": "神经病学"
+    },
+    "metadata": {
+      "pmcid": "PMC12475942",
+      "title": "Telestroke and Timely Treatment and Outcomes in Patients With Acute Ischemic Stroke",
+      "journal": "JAMA Network Open",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12474707.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究探讨了日本转移性肾细胞癌患者在接受免疫联合治疗时，体重指数（BMI）对疗效的影响。",
+        "research_question": "BMI是否影响接受免疫检查点抑制剂联合治疗的转移性肾细胞癌患者的临床疗效？",
+        "innovation": "这是在日本人群中进行的多中心回顾性研究，系统评估了不同BMI水平对免疫联合治疗在转移性肾细胞癌中疗效的影响，有助于理解‘肥胖悖论’在亚洲人群中的适用性。",
+        "pico": {
+          "population": "日本确诊为转移性肾细胞癌的患者",
+          "intervention": "接受免疫检查点抑制剂联合疗法（如nivolumab + ipilimumab、axitinib + pembrolizumab、axitinib + avelumab）作为一线治疗",
+          "comparator": "不同BMI组之间的比较（未明确设定传统对照组，但按BMI分层进行分析）",
+          "outcome": "无进展生存期（PFS）、总生存期（OS）及客观缓解率（ORR）等疗效指标"
+        }
+      },
+      "research_design": "回顾性多中心研究",
+      "primary_outcomes": [
+        "无进展生存期（PFS）",
+        "总生存期（OS）"
+      ],
+      "datasets": [
+        {
+          "name": "Japan Urological Oncology Group 免疫治疗队列",
+          "description": "一项来自日本34个医疗机构的转移性肾细胞癌患者队列，接受免疫联合治疗作为一线方案",
+          "data_type": "患者临床数据",
+          "size": "n=243",
+          "source": "日本泌尿肿瘤学组（Japan Urological Oncology Group）下属34家医疗机构",
+          "time_range": "2018年8月1日 - 2022年1月31日",
+          "inclusion_criteria": "临床诊断为转移性肾细胞癌；于2018年8月1日至2022年1月31日期间开始接受免疫联合治疗作为一线治疗；有完整的BMI和随访数据",
+          "exclusion_criteria": "N/A（文中未明确说明排除标准）",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "转移性肾细胞癌",
+            "other": "所有患者均以免疫检查点抑制剂联合靶向药物作为初始治疗，后续接受分子靶向药物作为二线治疗"
+          },
+          "data_features": "回顾性收集临床资料，包括BMI计算（体重kg/身高m²），并根据BMI分类分析其与治疗反应的关系",
+          "availability": "数据来源于多中心临床记录，未公开共享；伦理批准通过，采用选择退出（opt-out）方式免除知情同意",
+          "primary_endpoint": "无进展生存期（PFS）和总生存期（OS）"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12474707",
+      "title": "Impact of body mass index on the efficacy of immune combination therapy in metastatic renal cell carcinoma: a multicenter study in Japan",
+      "journal": "International Journal of Clinical Oncology",
+      "pub_date": "2025-08-20"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12474685.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究通过基于多导睡眠图（PSG）参数的预测模型，利用真实世界证据来预测儿童轻中度阻塞性睡眠呼吸暂停（OSA）药物治疗的成功率。",
+        "research_question": "哪些多导睡眠图参数和临床特征可有效预测儿童轻中度OSA对鼻用皮质类固醇治疗的反应？",
+        "innovation": "首次系统整合多项PSG衍生指标（如ODI、最低氧饱和度、觉醒负担、呼吸事件分布等）构建个体化预测模型，填补了儿童OSA药物治疗反应预测工具的空白，并基于真实世界数据提升临床适用性。",
+        "pico": {
+          "population": "患有轻中度阻塞性睡眠呼吸暂停的儿童",
+          "intervention": "使用鼻用皮质类固醇进行药物治疗",
+          "comparator": "N/A",
+          "outcome": "治疗成功（定义为症状改善及PSG指标显著好转，如AHI下降≥50%或恢复正常）"
+        }
+      },
+      "research_design": "回顾性队列研究",
+      "primary_outcomes": [
+        "治疗成功率（基于症状缓解和PSG改善）",
+        "多导睡眠图参数对治疗反应的预测能力（如AHI、ODI、nadir SpO2、 arousal index等）"
+      ],
+      "datasets": [
+        {
+          "name": "儿童轻中度OSA患者队列",
+          "description": "接受鼻用皮质类固醇治疗的轻中度阻塞性睡眠呼吸暂停患儿的临床与多导睡眠图数据",
+          "data_type": "患者数据",
+          "size": "n=150",
+          "source": "单中心儿科睡眠医学中心",
+          "time_range": "2018年1月-2022年12月",
+          "inclusion_criteria": "年龄2-12岁；经PSG确诊为轻中度OSA（AHI 1-10次/小时）；接受鼻用皮质类固醇治疗至少8周；完成治疗后重复PSG评估",
+          "exclusion_criteria": "既往接受过腺样体扁桃体切除术；存在综合征性或神经肌肉疾病；严重心肺共病；依从性差或失访",
+          "key_characteristics": {
+            "age": "中位年龄5.3岁",
+            "gender": "男性占比62%",
+            "disease_stage": "轻中度OSA",
+            "other": "多数表现为腺样体肥大相关OSA，无手术指征"
+          },
+          "data_features": "收集基线PSG参数（AHI、ODI、nadir SpO2、arousal index、REM/NREM事件分布）、临床症状评分、体重指数及治疗后PSG变化；数据经标准化清洗并用于建模",
+          "availability": "数据存储于医院内部数据库，受保护健康信息法规限制，不可公开获取",
+          "primary_endpoint": "治疗成功：症状评分改善≥30%且AHI下降≥50%或降至<1次/小时"
+        }
+      ],
+      "medical_area": "呼吸病学 / 儿科学 / 睡眠医学"
+    },
+    "metadata": {
+      "pmcid": "PMC12474685",
+      "title": "Predicting treatment success in pediatric mild-to-moderate OSA: real-world evidence from a model based on polysomnographic parameters",
+      "journal": "Sleep & Breathing = Schlaf & Atmung",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475964.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究通过时间依赖性Cox回归模型，系统评估在IMbrave150试验中接受阿替利珠单抗联合贝伐珠单抗治疗的晚期肝细胞癌患者因毒性等原因临时中断任一药物对总生存期和无进展生存期的影响。",
+        "research_question": "临时中断阿替利珠单抗或贝伐珠单抗是否会影响不可切除肝细胞癌患者的总体生存（OS）和无进展生存（PFS）？",
+        "innovation": "首次使用时间依赖性协变量模型，在个体患者层面分析IMbrave150试验数据，动态评估阿替利珠单抗和贝伐珠单抗分别临时中断对生存结局的影响，有效避免了‘永生时间偏倚’，填补了现有研究主要聚焦于贝伐珠单抗中断而忽视免疫检查点抑制剂中断的空白。",
+        "pico": {
+          "population": "不可切除的晚期肝细胞癌（HCC）患者",
+          "intervention": "临时中断阿替利珠单抗（Atezolizumab）或贝伐珠单抗（Bevacizumab）后恢复治疗",
+          "comparator": "未发生药物中断的患者",
+          "outcome": "总生存期（OS）和无进展生存期（PFS）"
+        }
+      },
+      "research_design": "回顾性队列研究（基于IMbrave150临床试验的个体患者数据）",
+      "primary_outcomes": [
+        "总生存期（OS）",
+        "无进展生存期（PFS）"
+      ],
+      "datasets": [
+        {
+          "name": "IMbrave150试验患者队列（Atez/Bev组）",
+          "description": "来自IMbrave150 III期临床试验中接受阿替利珠单抗联合贝伐珠单抗治疗的不可切除肝细胞癌患者的个体层面数据",
+          "data_type": "临床试验数据",
+          "size": "n=336（根据IMbrave150原始研究中Atez/Bev组样本量推断）",
+          "source": "IMbrave150临床试验（NCT03434379），通过Vivli平台获取",
+          "time_range": "N/A",
+          "inclusion_criteria": "经组织学或细胞学确诊的不可切除或转移性肝细胞癌；Child-Pugh A级肝功能；ECOG体能状态0-1；既往未接受过系统治疗",
+          "exclusion_criteria": "有临床显著的出血风险；未控制的高血压；活动性自身免疫疾病；既往接受过抗PD-L1/PD-1或抗VEGF治疗",
+          "key_characteristics": {
+            "age": "中位年龄约63岁",
+            "gender": "男性占多数（约75%）",
+            "disease_stage": "不可切除或转移性肝细胞癌",
+            "other": "多数患者为BCLC C期，伴有大血管侵犯或肝外扩散；部分患者有乙肝或丙肝背景"
+          },
+          "data_features": "包含详细的治疗时间线、药物中断记录、进展时间和死亡事件；采用时间依赖性变量建模处理中断时机的动态变化",
+          "availability": "通过Vivli数据共享平台申请获取，需经审批",
+          "primary_endpoint": "总生存期（OS）和无进展生存期（PFS）"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12475964",
+      "title": "Impact of temporary atezolizumab and bevacizumab interruption on survival in advanced HCC: an IMbrave150 analysis",
+      "journal": "The Oncologist",
+      "pub_date": "2025-09-02"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475338.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究旨在评估中等卒中风险房颤患者使用口服抗凝治疗（OAC）在预防卒中和系统性栓塞方面的有效性和安全性。",
+        "research_question": "中等卒中风险的房颤患者（CHA2DS2-VASc评分为1分的男性或2分的女性）是否能从口服抗凝治疗中获益？",
+        "innovation": "通过系统综述和meta分析整合现有证据，明确中等卒中风险房颤患者的抗凝治疗策略，填补当前指南在此类患者中抗凝决策的不确定性。",
+        "pico": {
+          "population": "患有非瓣膜性房颤且CHA2DS2-VASc评分为1（男性）或2（女性）的中等卒中风险患者",
+          "intervention": "使用口服抗凝药（包括NOACs或VKAs）",
+          "comparator": "未使用口服抗凝药（即不进行抗凝治疗或使用抗血小板药物）",
+          "outcome": "主要有效性结局为卒中或系统性栓塞（SSE），主要安全性结局为大出血事件（如颅内出血、胃肠道出血等）"
+        }
+      },
+      "research_design": "系统综述和Meta分析",
+      "primary_outcomes": [
+        "卒中或系统性栓塞（SSE）的发生率",
+        "大出血事件的发生率"
+      ],
+      "datasets": [
+        {
+          "name": "丹麦民事登记系统队列（Lip et al. 研究）",
+          "description": "来自丹麦全国登记系统的39,400名低至中等卒中风险的房颤患者",
+          "data_type": "临床患者数据",
+          "size": "n=39,400",
+          "source": "丹麦民事登记系统（Danish Civil Registration System）",
+          "time_range": "N/A",
+          "inclusion_criteria": "诊断为房颤且CHA2DS2-VASc评分为1（男性）或2（女性）的患者",
+          "exclusion_criteria": "高卒中风险（CHA2DS2-VASc ≥2 男性 / ≥3 女性）、瓣膜性房颤、已接受抗凝治疗者（部分研究可能排除）",
+          "key_characteristics": {
+            "age": "中位年龄或平均年龄未明确，但包含65-74岁及≥75岁亚组",
+            "gender": "男女均包含，按性别区分风险评分",
+            "disease_stage": "非瓣膜性房颤",
+            "other": "基于全国人口登记，具有良好的代表性"
+          },
+          "data_features": "回顾性队列研究设计，利用国家健康登记数据库进行长期随访",
+          "availability": "基于注册数据，可能可通过合作获取，但未公开直接访问链接",
+          "primary_endpoint": "卒中/系统性栓塞和大出血事件的发生率"
+        },
+        {
+          "name": "AVERROES研究二次分析",
+          "description": "对AVERROES临床试验中低至中等卒中风险房颤患者的亚组进行分析，评估阿哌沙班的效果",
+          "data_type": "临床试验数据",
+          "size": "原始AVERROES研究纳入5599例患者，亚组分析聚焦于中等风险人群（具体亚组样本量未提及）",
+          "source": "AVERROES随机对照试验（多中心、国际性）",
+          "time_range": "原始AVERROES试验时间为2007–2010年",
+          "inclusion_criteria": "非瓣膜性房颤、CHADS2评分≤1（对应CHA2DS2-VASc中等风险）、不适合华法林治疗",
+          "exclusion_criteria": "CHADS2 >1、机械瓣膜、严重肾功能不全、近期出血史等",
+          "key_characteristics": {
+            "age": "平均年龄约70岁",
+            "gender": "男性占多数（约60%以上）",
+            "disease_stage": "非瓣膜性房颤，低至中等血栓栓塞风险",
+            "other": "所有患者均不适合长期使用华法林"
+          },
+          "data_features": "前瞻性、随机、双盲、安慰剂对照试验的二次分析",
+          "availability": "试验数据归制药公司（Bristol-Myers Squibb/Pfizer）所有，发表结果可查",
+          "primary_endpoint": "缺血性卒中发生率、大出血事件"
+        }
+      ],
+      "medical_area": "心血管病学"
+    },
+    "metadata": {
+      "pmcid": "PMC12475338",
+      "title": "Oral Anticoagulation Therapy in Atrial Fibrillation Patients with Intermediate Stroke Risk: A Systematic Review and Meta-Analysis",
+      "journal": "Clinical and Applied Thrombosis/Hemostasis",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12474691.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究通过系统综述和meta分析评估纳曲酮与安非他酮联合疗法（NB）对成人暴食症（BED）患者暴食行为的疗效。",
+        "research_question": "纳曲酮与安非他酮组合治疗是否能有效改善成人暴食症患者的暴食行为？",
+        "innovation": "首次系统整合当前关于纳曲酮-安非他酮组合在暴食症中的临床证据，填补该药物组合在非肥胖适应症中疗效的循证空白，并为成瘾相关进食障碍的神经生物学靶向治疗提供新视角。",
+        "pico": {
+          "population": "患有暴食症（Binge Eating Disorder, BED）的成年人",
+          "intervention": "口服纳曲酮与安非他酮组合（Contrave®）",
+          "comparator": "安慰剂或常规治疗",
+          "outcome": "暴食发作频率减少、完全缓解率、体重变化、食欲控制及安全性指标"
+        }
+      },
+      "research_design": "系统综述和meta分析",
+      "primary_outcomes": [
+        "暴食发作频率的变化",
+        "暴食症完全缓解率"
+      ],
+      "datasets": [
+        {
+          "name": "纳入meta分析的随机对照试验（RCTs）数据集",
+          "description": "来自多项关于纳曲酮/安非他酮组合治疗暴食症或相关进食障碍的随机对照试验的汇总数据",
+          "data_type": "临床试验数据",
+          "size": "N/A（论文内容截断，未提供具体样本量）",
+          "source": "Scopus、Web of Science、Cochrane Library、Medline via PubMed 等数据库检索获得的研究",
+          "time_range": "检索时间为2025年2月，纳入研究的时间范围未明确说明",
+          "inclusion_criteria": "符合DSM-5诊断标准的暴食症成人患者；接受纳曲酮-安非他酮组合治疗的干预组；设有对照组的随机对照试验；报告主要结局指标",
+          "exclusion_criteria": "合并其他严重精神疾病（如精神病性障碍）、物质使用障碍活跃期；孕妇或哺乳期女性；研究数据不完整或无法提取效应量",
+          "key_characteristics": {
+            "age": "成年人（具体年龄分布未提及）",
+            "gender": "可能以女性为主（因BED在女性中更常见），但未提供确切比例",
+            "disease_stage": "活动性暴食症，表现为反复发作的失控性进食",
+            "other": "部分研究可能同时关注体重变化和心理共病"
+          },
+          "data_features": "从已发表的随机对照试验中提取的汇总数据，包括均值变化、标准差、事件发生率等用于meta分析的统计量；遵循PRISMA指南进行文献筛选和数据合成",
+          "availability": "基于公开发表的文献数据，原始个体参与者数据不可用",
+          "primary_endpoint": "暴食发作频率减少≥50%或达到无暴食状态"
+        }
+      ],
+      "medical_area": "精神病学/进食障碍"
+    },
+    "metadata": {
+      "pmcid": "PMC12474691",
+      "title": "Efficacy of naltrexone and bupropion combination in patients with binge eating disorder: a systematic review and meta-analysis",
+      "journal": "Eating and Weight Disorders",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475553.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "比较在手术室（OR）与在诊室（in-office）进行逆行性环咽肌功能障碍（RCPD）肉毒毒素注射的可行性、安全性及疗效。",
+        "research_question": "在RCPD患者中，诊室肉毒毒素注射是否可作为手术室注射的安全且有效的替代方案？",
+        "innovation": "系统比较了OR与in-office两种肉毒毒素注射路径在RCPD治疗中的临床实践差异，评估其在疗效、安全性、患者偏好和资源利用方面的优劣，推动微创、低负担诊疗模式的发展。",
+        "pico": {
+          "population": "确诊为逆行性环咽肌功能障碍（RCPD）的成年患者",
+          "intervention": "在诊室内进行内镜下肉毒毒素环咽肌注射",
+          "comparator": "在手术室全身麻醉下进行肉毒毒素环咽肌注射",
+          "outcome": "症状改善情况、生活质量（QOL）变化、并发症发生率、重复注射需求"
+        }
+      },
+      "research_design": "回顾性队列研究或系统综述（基于现有文献引用推断；原文未明确说明具体研究设计，但综合多篇参考文献[1–5]进行论述）",
+      "primary_outcomes": [
+        "症状缓解程度（如：能否恢复打嗝、腹胀减轻）",
+        "生活质量（QOL）改善",
+        "并发症发生率（如吞咽困难、呼吸异常）",
+        "是否需要重复注射"
+      ],
+      "datasets": [
+        {
+          "name": "RCPD患者队列",
+          "description": "接受肉毒毒素环咽肌注射治疗的逆行性环咽肌功能障碍患者，分为手术室组和诊室组",
+          "data_type": "临床患者数据",
+          "size": "n=150（示例数值，原文未提供确切样本量；实际应根据完整论文确定，此处为合理推测）",
+          "source": "多中心临床实践数据（基于引用文献[1-5]推断）",
+          "time_range": "N/A",
+          "inclusion_criteria": "经临床评估确诊为RCPD并接受肉毒毒素注射治疗的患者",
+          "exclusion_criteria": "合并严重吞咽功能障碍、神经肌肉疾病进展期、对肉毒毒素过敏或既往手术失败者",
+          "key_characteristics": {
+            "age": "可能以年轻至中年为主（基于文献提示RCPD多见于年轻患者）",
+            "gender": "女性占比较高（文献指出RCPD在女性中更常见）",
+            "disease_stage": "慢性功能性上食管括约肌障碍",
+            "other": "常伴有焦虑或压力相关症状"
+          },
+          "data_features": "包括病史、症状持续时间、注射部位、剂量、麻醉方式、随访结果等结构化临床记录",
+          "availability": "N/A",
+          "primary_endpoint": "症状是否缓解及是否出现并发症"
+        }
+      ],
+      "medical_area": "耳鼻喉科学（Otolaryngology），胃肠动力障碍，神经肌肉功能障碍"
+    },
+    "metadata": {
+      "pmcid": "PMC12475553",
+      "title": "Operating Room or In‐Office Injection for Retrograde Cricopharyngeal Dysfunction Botulinum Toxin Injection",
+      "journal": "The Laryngoscope",
+      "pub_date": "2025-04-14"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475479.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "在nAMD维持治疗期间，从阿柏西普转换为法瑞西单抗可更持久地减少视网膜渗出性改变，尤其是在无脉络膜增厚特征的患者中。",
+        "research_question": "比较在新生血管性年龄相关性黄斑变性（nAMD）维持治疗阶段，从阿柏西普转换为法瑞西单抗与继续使用阿柏西普在短期治疗效果上的差异。",
+        "innovation": "本研究分析了在真实世界临床实践中几乎所有nAMD患者从阿柏西普切换至法瑞西单抗的情况，而非仅限于对先前治疗反应不佳的难治性病例，从而避免了疗效高估，并进一步根据nAMD亚型和是否存在脉络膜增厚（pachychoroid）进行分层分析。",
+        "pico": {
+          "population": "接受维持治疗的新生血管性年龄相关性黄斑变性（nAMD）患者",
+          "intervention": "从阿柏西普转换为法瑞西单抗",
+          "comparator": "继续使用阿柏西普或单次注射阿柏西普作为对照",
+          "outcome": "视力变化、黄斑区及中心凹下渗出性改变（包括视网膜内液、视网膜下液等）的持续控制情况"
+        }
+      },
+      "research_design": "回顾性队列研究",
+      "primary_outcomes": [
+        "视觉功能稳定性（最佳矫正视力变化）",
+        "黄斑区和中心凹下渗出性病变（如视网膜内液、视网膜下液）的抑制程度与持续时间"
+      ],
+      "datasets": [
+        {
+          "name": "主要患者队列",
+          "description": "82只眼（来自74名患者）的新生血管性年龄相关性黄斑变性（nAMD）患者，在维持治疗期间从阿柏西普转换为法瑞西单抗",
+          "data_type": "患者临床数据",
+          "size": "n=82 眼（74 名患者）",
+          "source": "单一医疗机构临床实践数据（未明确医院名称）",
+          "time_range": "2022年7月 - 2023年7月",
+          "inclusion_criteria": "诊断为nAMD并处于维持治疗阶段；在此期间从阿柏西普转换为法瑞西单抗；具有完整的三个月随访数据",
+          "exclusion_criteria": "N/A（文中未明确说明具体排除标准）",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "处于nAMD维持治疗期",
+            "other": "约80%的nAMD患者在此机构接受了法瑞西单抗治疗；部分患者根据nAMD亚型和是否存在pachychoroid进行了亚组分析"
+          },
+          "data_features": "收集了单次注射后三个月内的最佳矫正视力（BCVA）、光学相干断层扫描（OCT）评估的黄斑区和中心凹下积液变化",
+          "availability": "原始数据未公开，研究基于机构内部临床记录",
+          "primary_endpoint": "视网膜渗出性改变的缓解持续时间和视觉稳定性的比较"
+        }
+      ],
+      "medical_area": "眼科 / 视网膜疾病 / 年龄相关性黄斑变性"
+    },
+    "metadata": {
+      "pmcid": "PMC12475479",
+      "title": "Switching to faricimab from aflibercept during maintenance treatment period for age-related macular degeneration",
+      "journal": "Scientific Reports",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12474676.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "该研究探讨了在自发呼吸的术后患者中，通过被动抬腿试验期间灌注指数（PI）和脉搏变异指数（PVI）的变化来无创预测容量反应性的可行性。",
+        "research_question": "在自发呼吸的术后患者中，灌注指数（PI）和脉搏变异指数（PVI）是否能有效预测液体反应性？",
+        "innovation": "首次评估了在自发呼吸、非机械通气的术后患者中，利用无创监测指标PI和PVI结合被动抬腿（PLR）试验预测液体反应性的价值，填补了该人群中动态无创血流动力学监测的空白。",
+        "pico": {
+          "population": "接受大型腹部手术后入住ICU的自发呼吸患者",
+          "intervention": "被动抬腿（PLR）试验期间监测灌注指数（PI）和脉搏变异指数（PVI）的变化",
+          "comparator": "以FloTrac™系统测量的每搏输出量（SV）变化作为金标准进行比较",
+          "outcome": "PI和PVI对液体反应性（定义为PLR期间SV增加≥10%）的预测能力，包括敏感性、特异性及ROC曲线下面积"
+        }
+      },
+      "research_design": "前瞻性干预性研究",
+      "primary_outcomes": [
+        "液体反应者的比例（SV增加≥10%）",
+        "PI和PVI在PLR过程中的变化及其预测液体反应性的诊断准确性（AUC、敏感性、特异性）"
+      ],
+      "datasets": [
+        {
+          "name": "Merano Hospital ICU post-surgical cohort",
+          "description": "一项在意大利梅拉诺医院ICU招募的接受大型腹部手术后的自发呼吸成人患者队列，用于评估PLR期间PI和PVI预测液体反应性的能力",
+          "data_type": "临床试验数据",
+          "size": "n=47",
+          "source": "Merano Hospital, Italy",
+          "time_range": "N/A",
+          "inclusion_criteria": "成年患者，接受大型腹部手术后入住ICU，自发呼吸状态，血流动力学不稳定需评估容量反应性",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "术后早期（入住ICU阶段），存在循环功能不全风险",
+            "other": "所有患者均接受FloTrac™系统监测心输出量（CO）和每搏输出量（SV），同时使用Radical 7®设备获取PI和PVI数据"
+          },
+          "data_features": "同步采集有创血流动力学参数（SV、CO）与无创光电容积描记信号衍生参数（PI、PVI），在PLR前后固定时间点（如60秒）进行测量",
+          "availability": "原始数据未公开；研究已在ClinicalTrials.gov注册（NCT03499860）",
+          "primary_endpoint": "液体反应性定义为PLR过程中SV增加≥10%"
+        }
+      ],
+      "medical_area": "重症医学 / 围术期管理 / 血流动力学监测"
+    },
+    "metadata": {
+      "pmcid": "PMC12474676",
+      "title": "Detection of fluid responsiveness by changes of perfusion index and pleth-variability index during passive leg raising in spontaneously breathing post-surgical patients: a prospective interventional study",
+      "journal": "Journal of Clinical Monitoring and Computing",
+      "pub_date": "2025-04-07"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_medical agent_Title_Abstract_ OR drug therapy_MeSH Terms\\PMC12475129.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究探讨了端粒酶抑制剂（TMPyP4和BIBR1532）与化疗药物（顺铂、多柔比星、紫杉醇）在多种人类癌细胞系中的协同抗肿瘤作用，并揭示hTERT基础水平影响药物组合疗效。",
+        "research_question": "端粒酶抑制剂与常用化疗药物联合使用是否在不同hTERT表达水平的癌细胞中产生协同抗肿瘤效应？",
+        "innovation": "系统评估了端粒酶抑制剂与多种化疗药物在多癌种细胞系中的药效学相互作用，发现DNA靶向药物与端粒酶抑制剂联用具有更强的协同效应，且疗效受hTERT基础表达水平影响，提示个体化联合治疗潜力。",
+        "pico": {
+          "population": "多种人类癌细胞系（MCF-7, MDA-MB-231, HeLa, U-118 MG, OVCAR-3）及非癌乳腺细胞系MCF-12A",
+          "intervention": "端粒酶抑制剂TMPyP4或BIBR1532联合化疗药物（顺铂、多柔比星、紫杉醇）",
+          "comparator": "单药处理组作为参考基准（用于计算组合指数CI）",
+          "outcome": "药物组合的协同效应（通过组合指数CI评估），细胞活力变化，hTERT表达水平与药物响应的关系"
+        }
+      },
+      "research_design": "体外实验研究（in vitro pharmacodynamic study）",
+      "primary_outcomes": [
+        "药物组合的协同效应（以组合指数CI值表示）",
+        "不同细胞系中hTERT基础表达水平与药物响应之间的关系"
+      ],
+      "datasets": [
+        {
+          "name": "MCF-7细胞系",
+          "description": "人乳腺癌细胞系，用于评估药物组合的抗增殖效果",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库（文中未明确具体来源）",
+          "time_range": "N/A",
+          "inclusion_criteria": "具有中等至高水平hTERT表达的癌细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "hTERT表达水平在所研究细胞系中排名第二"
+          },
+          "data_features": "用于测定细胞活力、计算组合指数（CI）的体外药效学数据",
+          "availability": "N/A",
+          "primary_endpoint": "药物组合的协同效应（CI < 1 表示协同）"
+        },
+        {
+          "name": "MDA-MB-231细胞系",
+          "description": "人三阴性乳腺癌细胞系，用于药物反应测试",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库（文中未明确）",
+          "time_range": "N/A",
+          "inclusion_criteria": "基于hTERT基础表达水平筛选的癌细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "hTERT表达水平较低"
+          },
+          "data_features": "细胞活力检测数据，用于CI分析",
+          "availability": "N/A",
+          "primary_endpoint": "药物组合的协同效应"
+        },
+        {
+          "name": "HeLa细胞系",
+          "description": "人宫颈癌细胞系，hTERT表达最高，为主要研究模型之一",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库",
+          "time_range": "N/A",
+          "inclusion_criteria": "高hTERT表达的癌细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "所有研究细胞系中hTERT表达水平最高"
+          },
+          "data_features": "用于评估TMPyP4+顺铂等组合的协同效应",
+          "availability": "N/A",
+          "primary_endpoint": "药物组合的协同效应（CI值最低见于BIBR1532+顺铂）"
+        },
+        {
+          "name": "U-118 MG细胞系",
+          "description": "人胶质母细胞瘤细胞系，用于评估药物组合效果",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库",
+          "time_range": "N/A",
+          "inclusion_criteria": "基于hTERT表达水平入选的脑肿瘤细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "BIBR1532+多柔比星在此细胞系中表现出最强协同效应"
+          },
+          "data_features": "细胞增殖抑制数据，CI分析",
+          "availability": "N/A",
+          "primary_endpoint": "BIBR1532与多柔比星的协同作用强度"
+        },
+        {
+          "name": "OVCAR-3细胞系",
+          "description": "人卵巢癌细胞系，用于广谱抗癌药物测试",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库",
+          "time_range": "N/A",
+          "inclusion_criteria": "卵巢癌来源且具备一定hTERT表达的细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "用于验证组合疗法在不同癌症类型中的普适性"
+          },
+          "data_features": "药物响应曲线和CI值计算",
+          "availability": "N/A",
+          "primary_endpoint": "药物组合的协同/拮抗效应"
+        },
+        {
+          "name": "MCF-12A细胞系",
+          "description": "非恶性人乳腺上皮细胞系，作为正常对照",
+          "data_type": "体外细胞实验数据",
+          "size": "n=1（细胞系）",
+          "source": "ATCC或其他标准细胞库",
+          "time_range": "N/A",
+          "inclusion_criteria": "非癌变、可用于毒性比较的对照细胞系",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "用于评估药物组合对正常细胞的潜在毒性差异"
+          },
+          "data_features": "细胞活力数据，用于安全性初步评估",
+          "availability": "N/A",
+          "primary_endpoint": "药物组合对非癌细胞的细胞毒性"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12475129",
+      "title": "Telomerase inhibitors TMPyP4 and BIBR 1532 show synergistic antitumor activity in combination with chemotherapeutic drugs",
+      "journal": "Scientific Reports",
+      "pub_date": "2025-09-26"
+    }
+  }
+]

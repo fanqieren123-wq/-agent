@@ -1,0 +1,800 @@
+[
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12286854.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "干扰素-γ（IFNγ）通过驱动软脑膜中CCR7+树突状细胞介导的天然杀伤细胞活化，在不依赖抗原呈递的情况下协调抗肿瘤免疫反应，从而控制软脑膜转移瘤的生长。",
+        "research_question": "为何软脑膜转移中存在强烈炎症却无法有效控制肿瘤生长？IFNγ在此微环境中的作用机制是什么？",
+        "innovation": "揭示了软脑膜特异性的IFNγ免疫信号通路：T细胞来源的IFNγ招募并激活外周髓系细胞，诱导CCR7+迁移性树突状细胞在不依赖适应性免疫和抗原呈递的情况下，驱动NK细胞浸润、增殖与杀伤功能，提出针对该通路的免疫治疗新策略。",
+        "pico": {
+          "population": "携带软脑膜转移的小鼠模型（包括肺癌、乳腺癌和黑色素瘤来源）以及临床软脑膜转移患者样本",
+          "intervention": "通过基因工程手段调控IFNγ信号（如使用IFNγ缺失小鼠、IFNγ受体缺失小鼠或AAV介导的Ifng过表达）",
+          "comparator": "野生型小鼠 vs. IFNγ或其受体缺陷小鼠；对照病毒 vs. Ifng过表达AAV处理",
+          "outcome": "软脑膜转移瘤的生长控制情况、免疫细胞浸润谱（特别是DC和NK细胞）、IFNγ信号通路活性"
+        }
+      },
+      "research_design": "基础实验研究（结合多模式临床样本分析与多种转基因小鼠模型）",
+      "primary_outcomes": [
+        "软脑膜转移灶中IFNγ信号通路的激活状态及其与免疫细胞浸润的关系",
+        "IFNγ对CCR7+树突状细胞募集及NK细胞功能调控的作用"
+      ],
+      "datasets": [
+        {
+          "name": "临床软脑膜转移患者样本队列",
+          "description": "来自软脑膜转移患者的临床标本，用于多模态分析炎症浸润和IFNγ信号通路",
+          "data_type": "患者数据、组织病理数据、分子信号数据",
+          "size": "n=N/A",
+          "source": "临床标本（具体医院或多中心未明确）",
+          "time_range": "N/A",
+          "inclusion_criteria": "确诊为实体瘤软脑膜转移的患者",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "软脑膜转移阶段",
+            "other": "显示显著炎性浸润，IFNγ及其下游信号富集"
+          },
+          "data_features": "经多模态分析（如转录组、免疫组化等）确认IFNγ信号通路高度活跃",
+          "availability": "未说明是否公开",
+          "primary_endpoint": "IFNγ信号强度与免疫细胞组成的相关性"
+        },
+        {
+          "name": "小鼠软脑膜转移模型队列",
+          "description": "建立的同系小鼠模型，涵盖肺癌、乳腺癌和黑色素瘤来源的软脑膜转移",
+          "data_type": "动物实验数据",
+          "size": "n=N/A（多个实验组）",
+          "source": "实验室构建的转基因小鼠模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功建立软脑膜转移的小鼠",
+          "exclusion_criteria": "未成功接种或非目标转移部位者",
+          "key_characteristics": {
+            "age": "标准实验小鼠年龄",
+            "gender": "可能混合性别",
+            "disease_stage": "早期至进展期软脑膜转移",
+            "other": "用于评估IFNγ缺失、受体缺失、AAV-Ifng过表达等干预效果"
+          },
+          "data_features": "使用多种转基因小鼠（如Ifng−/−, Ifngr1−/−, Ccr7-reporter等），结合AAV靶向递送系统进行功能验证",
+          "availability": "实验数据，未公开数据库",
+          "primary_endpoint": "肿瘤负荷、免疫细胞亚群动态变化（尤其是DC和NK细胞）"
+        },
+        {
+          "name": "IFNγ过表达干预组",
+          "description": "通过靶向腺相关病毒（AAV）系统在软脑膜中过表达Ifng的小鼠组",
+          "data_type": "动物实验数据",
+          "size": "n=N/A",
+          "source": "实验室自建模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "接受AAV-Ifng注射并成功表达的小鼠",
+          "exclusion_criteria": "病毒表达失败或非特异性扩散者",
+          "key_characteristics": {
+            "age": "成年小鼠",
+            "gender": "N/A",
+            "disease_stage": "软脑膜转移早期",
+            "other": "独立于适应性免疫控制肿瘤生长"
+          },
+          "data_features": "采用AAV介导的局部Ifng基因递送，实现软脑膜特异性过表达",
+          "availability": "实验内部数据",
+          "primary_endpoint": "肿瘤生长抑制程度及NK细胞活化水平"
+        }
+      ],
+      "medical_area": "肿瘤学、神经肿瘤学、免疫学"
+    },
+    "metadata": {
+      "pmcid": "PMC12286854",
+      "title": "Interferon-γ orchestrates leptomeningeal anti-tumour response",
+      "journal": "Nature",
+      "pub_date": "2025-05-14"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12240829.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "通过构建涵盖35种人类组织的单细胞转录组图谱，系统揭示了健康组织中跨组织的12种协调性细胞模块及其在衰老和癌症中的动态变化与重构。",
+        "research_question": "不同细胞类型如何在组织微环境中协调运作以维持稳态？这种多细胞协调在癌症等病理状态下如何被破坏和重编程？",
+        "innovation": "首次系统定义了跨组织的协调性细胞模块（cellular modules），揭示其在空间、时间（如衰老）和疾病（如癌症）中的动态规律，并发现肿瘤进展中存在两种多细胞生态系统的同步重构：正常组织特异性结构的丢失与趋同性癌性生态系统的形成。",
+        "pico": {
+          "population": "来自35种人类健康组织及多种癌症类型的单细胞数据",
+          "intervention": "N/A",
+          "comparator": "健康组织 vs. 癌症组织；不同年龄组之间的比较",
+          "outcome": "细胞模块的组成、空间分布、细胞间通讯模式及其在衰老和肿瘤进展中的重构"
+        }
+      },
+      "research_design": "回顾性观察性研究，基于单细胞转录组和空间转录组数据的整合分析",
+      "primary_outcomes": [
+        "识别出12个具有特定细胞组成、组织分布和空间组织特征的跨组织细胞模块",
+        "揭示这些细胞模块在衰老过程中的动态变化（如脾脏免疫模块的时间差异）以及在乳腺组织中的更年期相关成纤维细胞轨迹",
+        "发现肿瘤进展过程中正常组织特异性多细胞生态系统的瓦解与一种趋同性癌性生态系统的建立"
+      ],
+      "datasets": [
+        {
+          "name": "Human single-cell transcriptomic atlas of 35 tissues",
+          "description": "包含来自35种人类健康组织的单细胞RNA测序数据，用于识别跨组织的协调性细胞模块",
+          "data_type": "基因数据",
+          "size": "n=未明确具体细胞数或个体数，但覆盖35种组织",
+          "source": "公共数据库与研究团队自产数据整合（文中未明确列出具体来源，但可能包括Human Cell Atlas等公共资源）",
+          "time_range": "N/A",
+          "inclusion_criteria": "健康人类组织样本，具备高质量单细胞转录组数据",
+          "exclusion_criteria": "存在明显病理改变或污染的样本",
+          "key_characteristics": {
+            "age": "涵盖多个年龄段，支持衰老分析",
+            "gender": "未明确说明比例",
+            "disease_stage": "健康组织，无疾病",
+            "other": "包含空间位置信息子集用于验证模块内细胞共定位"
+          },
+          "data_features": "经质量控制、批次校正和聚类分析的单细胞转录组数据；结合协方差分析识别细胞丰度共变模块",
+          "availability": "部分数据可通过公共数据库获取（如GEO、SRA或作者指定资源），全文提及PMC编号PMC12240829",
+          "primary_endpoint": "细胞模块的识别与功能验证（通过细胞共丰度、空间共定位和细胞间通讯推断）"
+        },
+        {
+          "name": "Cancer multicellular ecosystem dataset",
+          "description": "涵盖多种癌症类型的肿瘤及其配对正常组织的单细胞数据，用于分析多细胞生态系统的重构",
+          "data_type": "基因数据",
+          "size": "未给出具体样本量，涉及多个癌种",
+          "source": "公共癌症单细胞数据库及研究团队生成数据",
+          "time_range": "N/A",
+          "inclusion_criteria": "具有配对正常组织的癌症单细胞数据",
+          "exclusion_criteria": "缺乏正常对照或数据质量低的样本",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "涵盖肿瘤不同进展阶段",
+            "other": "用于比较健康模块丢失与癌性生态系统出现"
+          },
+          "data_features": "整合多个癌种的scRNA-seq数据，进行跨样本细胞模块追踪与生态网络重构分析",
+          "availability": "数据可在补充材料或指定存储库中获取",
+          "primary_endpoint": "健康细胞模块的消失与癌性趋同生态系统的出现"
+        },
+        {
+          "name": "In situ spatial and in vivo perturbation data",
+          "description": "用于验证细胞模块内细胞间空间共定位及功能互作的实验数据",
+          "data_type": "空间转录组数据、动物实验数据",
+          "size": "n=未明确（小规模实验验证）",
+          "source": "研究团队实验生成",
+          "time_range": "N/A",
+          "inclusion_criteria": "适用于空间检测技术的组织切片或模型系统",
+          "exclusion_criteria": "信号弱或背景高的样本",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "健康与肿瘤模型",
+            "other": "包括小鼠模型或人组织的空间分辨数据"
+          },
+          "data_features": "使用Visium或类似空间转录组平台，结合遗传扰动验证模块内通讯",
+          "availability": "原始数据可在文章补充或数据库中获取",
+          "primary_endpoint": "细胞模块内细胞的空间邻近性和功能依赖性"
+        }
+      ],
+      "medical_area": "肿瘤学、系统生物学、单细胞基因组学"
+    },
+    "metadata": {
+      "pmcid": "PMC12240829",
+      "title": "Cross-tissue multicellular coordination and its rewiring in cancer",
+      "journal": "Nature",
+      "pub_date": "2025-05-28"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12286862.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究开发了一种非天然微肽‘killswitch’，通过靶向内源性生物分子凝聚体来改变其微环境和功能，从而揭示凝聚体在细胞生理与病理过程中的作用。",
+        "research_question": "能否利用一种可招募的非天然微肽选择性操控活细胞中特定生物分子凝聚体的微环境，并探究其对凝聚体组成和功能的影响？",
+        "innovation": "提出并验证了一种通用的、基于非天然微肽（killswitch）和纳米抗体招募系统的工具，能够特异性地扰动内源性及疾病相关凝聚体的材料性质和微环境，进而揭示其在核糖体生物合成、病毒组装和癌症增殖等功能中的关键作用。",
+        "pico": {
+          "population": "N/A",
+          "intervention": "将killswitch微肽通过纳米抗体系统靶向至不同类型的内源性或病理性生物分子凝聚体（如核仁、融合癌蛋白凝聚体、腺病毒核凝聚体）",
+          "comparator": "N/A",
+          "outcome": "凝聚体的组成变化、效应蛋白的流动性改变、细胞增殖抑制、病毒颗粒组装抑制等"
+        }
+      },
+      "research_design": "基础生物学实验研究（体外细胞模型与分子生物学实验）",
+      "primary_outcomes": [
+        "killswitch对凝聚体中蛋白质组分和流动性的影响",
+        "killswitch对凝聚体驱动的细胞表型（如白血病细胞增殖、病毒粒子组装）的调控效果"
+      ],
+      "datasets": [
+        {
+          "name": "人类细胞系模型中的内源性核仁凝聚体",
+          "description": "使用人类细胞系研究killswitch靶向核仁蛋白NPM1形成的凝聚体",
+          "data_type": "细胞实验数据",
+          "size": "n=未明确说明（典型为多个独立重复实验）",
+          "source": "实验室培养的人类细胞系",
+          "time_range": "N/A",
+          "inclusion_criteria": "表达NPM1并能形成核仁凝聚体的健康或稳定转染细胞",
+          "exclusion_criteria": "无法形成正常核仁结构的细胞或死细胞",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "用于研究核仁功能的基础细胞模型"
+          },
+          "data_features": "包括荧光显微成像、FRAP（荧光恢复后漂白）、蛋白质共定位分析等",
+          "availability": "实验数据来自本文报道的研究，原始数据可能可通过作者请求获取",
+          "primary_endpoint": "核仁内核糖体蛋白的移动性和凝聚体组成的改变"
+        },
+        {
+          "name": "融合癌蛋白凝聚体驱动的白血病细胞",
+          "description": "携带形成病理性凝聚体的融合癌蛋白的人类白血病细胞系",
+          "data_type": "肿瘤细胞实验数据",
+          "size": "n=未具体说明（多组重复实验）",
+          "source": "实验室培养的白血病细胞系",
+          "time_range": "N/A",
+          "inclusion_criteria": "表达可形成凝聚体的融合癌蛋白并依赖凝聚体进行增殖的白血病细胞",
+          "exclusion_criteria": "不形成凝聚体或对killswitch无响应的突变细胞",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "代表凝聚体驱动型白血病的体外模型"
+          },
+          "data_features": "细胞增殖检测、凝聚体形态与成分分析、杀伤效应评估",
+          "availability": "实验数据包含在论文及补充材料中",
+          "primary_endpoint": "细胞增殖抑制率和凝聚体功能破坏"
+        },
+        {
+          "name": "腺病毒感染的人类细胞中的病毒核凝聚体",
+          "description": "被腺病毒感染后在细胞核内形成病毒复制相关凝聚体的细胞模型",
+          "data_type": "病毒感染细胞实验数据",
+          "size": "n=未明确给出",
+          "source": "实验室腺病毒感染的人类细胞",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功感染腺病毒并形成病毒核凝聚体的细胞",
+          "exclusion_criteria": "未感染或感染失败的细胞",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "用于研究病毒利用宿主凝聚体机制的模型"
+          },
+          "data_features": "病毒衣壳蛋白定位、凝聚体参与病毒组装的功能分析",
+          "availability": "数据见于本文结果部分",
+          "primary_endpoint": "病毒颗粒组装效率下降"
+        }
+      ],
+      "medical_area": "分子生物学与细胞生物学（涉及肿瘤学、病毒学和生物医学工程交叉领域）"
+    },
+    "metadata": {
+      "pmcid": "PMC12286862",
+      "title": "Probing condensate microenvironments with a micropeptide killswitch",
+      "journal": "Nature",
+      "pub_date": "2025-06-04"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12460165.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "通过构建正交的非天然细胞因子受体配对，扩展γc信号编码，重编程T细胞进入多样化的功能状态，包括具有吞噬能力的髓样T细胞和抗肿瘤能力增强的干细胞样T细胞。",
+        "research_question": "是否可以通过引入非天然的JAK–STAT细胞因子受体配对来拓展T细胞的功能状态，并产生具有新型治疗潜力的T细胞亚型？",
+        "innovation": "提出并验证了一种‘正交细胞因子受体平台’，突破自然进化限制，实现非天然细胞因子受体在T细胞中的功能性表达，诱导出自然界不存在或罕见的T细胞状态（如髓样样T细胞、TC2/TH2分化、干细胞样耗竭抵抗型T细胞），为过继性T细胞治疗提供新策略。",
+        "pico": {
+          "population": "工程化改造的T细胞（主要来自小鼠模型和体外人源T细胞）",
+          "intervention": "表达正交嵌合细胞因子受体（如oGCSFR, o4R, o22R）的T细胞",
+          "comparator": "表达天然细胞因子受体或对照载体的T细胞",
+          "outcome": "T细胞的转录组特征、表观遗传景观、功能表型（如增殖、耗竭抵抗、抗肿瘤活性、分化方向）及在肿瘤微环境中的命运"
+        }
+      },
+      "research_design": "基础生物学研究结合体外功能实验与体内动物模型验证（实验性研究）",
+      "primary_outcomes": [
+        "T细胞向非典型状态（如髓样样、TC2、TH2、干细胞样）的分化能力",
+        "正交受体修饰T细胞的抗肿瘤活性与耗竭抵抗性"
+      ],
+      "datasets": [
+        {
+          "name": "体外人源T细胞实验组",
+          "description": "从健康供体分离的人CD4+和CD8+ T细胞经基因工程改造表达正交细胞因子受体（如o4R, o22R, oGCSFR）后进行功能与转录组分析",
+          "data_type": "基因数据, 细胞功能数据, 转录组数据, 流式细胞术数据",
+          "size": "n=5-10个独立供体（具体数字未明确，基于多重复实验推断）",
+          "source": "健康志愿者外周血单个核细胞（PBMCs）",
+          "time_range": "N/A",
+          "inclusion_criteria": "健康成年供体，无免疫系统疾病",
+          "exclusion_criteria": "有自身免疫病或感染史者",
+          "key_characteristics": {
+            "age": "成人范围（未给出中位数）",
+            "gender": "未明确说明比例",
+            "disease_stage": "N/A",
+            "other": "HLA分型匹配用于部分共培养实验"
+          },
+          "data_features": "RNA-seq、ATAC-seq、磷酸化流式（pSTAT检测）、细胞因子刺激响应、分化轨迹追踪",
+          "availability": "原始测序数据可能已上传至公共数据库（如GEO），文中未明确链接",
+          "primary_endpoint": "基因表达谱变化、染色质可及性、细胞表型转换"
+        },
+        {
+          "name": "小鼠肿瘤模型中的T细胞行为队列",
+          "description": "在移植瘤小鼠模型中回输表达正交受体的T细胞，评估其体内抗肿瘤效应与细胞命运",
+          "data_type": "动物实验数据, 肿瘤生长曲线, 流式细胞术, 单细胞RNA-seq",
+          "size": "每组n=5-8只小鼠，多个独立实验重复",
+          "source": "C57BL/6小鼠及转基因小鼠模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功建立肿瘤且体重稳定的小鼠",
+          "exclusion_criteria": "肿瘤生长异常或出现严重并发症的小鼠",
+          "key_characteristics": {
+            "age": "6-8周龄",
+            "gender": "多使用雄性小鼠",
+            "disease_stage": "皮下接种B16-F10黑色素瘤或MC38结肠癌细胞后早期肿瘤阶段",
+            "other": "部分实验使用CAR-T或TCR-T背景"
+          },
+          "data_features": "肿瘤体积监测、T细胞浸润分析、scRNA-seq聚类识别新型T细胞状态、ATAC-seq分析染色质开放性",
+          "availability": "原始数据未公开提及，可通过作者申请",
+          "primary_endpoint": "肿瘤控制率、生存期、T细胞持久性与功能维持"
+        }
+      ],
+      "medical_area": "肿瘤学, 免疫治疗, 细胞工程"
+    },
+    "metadata": {
+      "pmcid": "PMC12460165",
+      "title": "Expanding the cytokine receptor alphabet reprograms T cells into diverse states",
+      "journal": "Nature",
+      "pub_date": "2025-08-13"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12443617.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究提出了一种名为EVOFLUx的新方法，利用随时间波动的DNA甲基化作为天然条形码，在临床尺度上量化推断癌症进化动态。",
+        "research_question": "是否可以通过分析批量肿瘤DNA甲基化谱中的波动性CpG位点（fCpGs）来可靠地推断癌症的进化历史和动态，并用于预测临床行为？",
+        "innovation": "开发了EVOFLUx方法，首次利用广泛可获取、低成本的批量DNA甲基化数据实现对癌症进化过程的定量推断，无需纵向采样或单细胞测序；揭示了不同淋巴系统肿瘤间在生长速率、恶性年龄和表观突变率上的数量级差异，并证明进化史是慢性淋巴细胞白血病预后的独立预测因子。",
+        "pico": {
+          "population": "1,976例淋巴系统恶性肿瘤患者，重点包括慢性淋巴细胞白血病（CLL）及Richter转化病例",
+          "intervention": "应用EVOFLUx方法分析DNA甲基化波动以推断肿瘤进化动态",
+          "comparator": "N/A（无直接对照组，部分结果通过遗传数据如纳米孔长读长测序进行正交验证）",
+          "outcome": "初始肿瘤生长速率、恶性年龄、表观突变率、亚克隆选择频率、多原发肿瘤检测、预后预测能力、Richter转化克隆起源时间"
+        }
+      },
+      "research_design": "回顾性队列研究结合方法学开发与验证",
+      "primary_outcomes": [
+        "肿瘤初始生长速率",
+        "恶性病变发生年龄（malignancy age）",
+        "表观突变率（epimutation rates）",
+        "亚克隆选择的发生频率",
+        "进化历史对预后的独立预测价值",
+        "Richter转化前克隆重现时间"
+      ],
+      "datasets": [
+        {
+          "name": "Lymphoid Cancer Cohort",
+          "description": "包含1,976个特征明确的淋巴系统癌症样本，涵盖多种疾病类型，包括慢性淋巴细胞白血病（CLL）、Richter综合征及其他淋巴瘤亚型",
+          "data_type": "基因数据（DNA甲基化数据）+ 临床数据",
+          "size": "n=1,976 samples",
+          "source": "多中心临床样本（具体机构未详述，但提及为‘well-characterized’），部分数据可能来自公共或合作数据库",
+          "time_range": "N/A",
+          "inclusion_criteria": "确诊为淋巴系统恶性肿瘤并具有高质量DNA甲基化谱的患者",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "涵盖不同疾病阶段，包括早期CLL至侵袭性转化病例",
+            "other": "包含治疗前后样本、Richter转化配对样本、复发/难治性病例"
+          },
+          "data_features": "使用Illumina甲基化阵列生成的批量DNA甲基化数据，聚焦于波动性CpG位点（fCpGs）的时间不确定性信号；部分样本辅以长读长纳米孔测序用于正交验证",
+          "availability": "部分数据可能可通过合理请求获得（原文未明确说明公开数据库访问号）",
+          "primary_endpoint": "基于EVOFLUx模型推断的癌症进化参数：初始生长速率、恶性年龄、表观突变率、克隆结构演化"
+        },
+        {
+          "name": "Chronic Lymphocytic Leukaemia (CLL) Prognostic Series",
+          "description": "两个独立的CLL患者系列，用于评估进化历史对临床预后的影响",
+          "data_type": "临床数据 + 基因数据（DNA甲基化）",
+          "size": "N/A（子集，包含于1,976总样本中）",
+          "source": "同上主队列的一部分",
+          "time_range": "N/A",
+          "inclusion_criteria": "诊断为CLL并具有完整随访信息的患者",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "包括不同风险分层的CLL病例",
+            "other": "包含IGHV突变状态、TP53异常等分子特征信息"
+          },
+          "data_features": "EVOFLUx推断的进化轨迹与生存结局（如PFS、OS）关联分析",
+          "availability": "同主队列",
+          "primary_endpoint": "无进展生存期（PFS）、总生存期（OS）等临床终点"
+        },
+        {
+          "name": "Richter Transformation Cohort",
+          "description": "侵袭性Richter转化CLL患者的样本，用于追溯转化克隆的起源时间",
+          "data_type": "基因数据（DNA甲基化 + 纳米孔长读长测序）",
+          "size": "N/A（小规模子集）",
+          "source": "主队列中的Richter转化病例",
+          "time_range": "N/A",
+          "inclusion_criteria": "CLL患者发展为Richter综合征并有可用转化期样本",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "终末期侵袭性淋巴瘤",
+            "other": "存在原始CLL与转化后成分的配对样本"
+          },
+          "data_features": "通过EVOFLUx重建克隆演化路径，识别转化种子克隆出现时间",
+          "availability": "同主队列",
+          "primary_endpoint": "转化克隆的起源时间（可追溯至数十年前）"
+        }
+      ],
+      "medical_area": "肿瘤学（血液系统肿瘤/淋巴瘤/白血病）"
+    },
+    "metadata": {
+      "pmcid": "PMC12443617",
+      "title": "Fluctuating DNA methylation tracks cancer evolution at clinical scale",
+      "journal": "Nature",
+      "pub_date": "2025-09-10"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12222029.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "大规模染色体异常是髓母细胞瘤的早期起始事件，而单基因癌基因异常（如MYC、MYCN、PRDM6）多为晚期亚克隆事件，驱动肿瘤进展而非启动，且MYC可在疾病进展中成为克隆主导并促进治疗耐药。",
+        "research_question": "癌基因异常在3/4组髓母细胞瘤发生、演进及肿瘤内异质性中的作用是什么？它们是驱动肿瘤起始还是促进进展？",
+        "innovation": "结合单细胞RNA测序、单细胞染色质可及性分析和空间转录组技术，首次在单细胞分辨率下揭示3/4组髓母细胞瘤的演化轨迹，证明癌基因异常主要驱动肿瘤进展而非起始，并提出其可用于早期检测和诊断的潜力。",
+        "pico": {
+          "population": "患有3/4组髓母细胞瘤的儿童患者，携带已知MYC、MYCN或PRDM6癌基因异常",
+          "intervention": "应用单细胞多组学技术（snRNA-seq, snATAC-seq）和空间转录组分析肿瘤组织",
+          "comparator": "N/A",
+          "outcome": "癌基因异常的克隆状态（克隆性 vs 亚克隆性）、肿瘤进化时序、空间分布模式、以及肿瘤起始时间推断"
+        }
+      },
+      "research_design": "观察性队列研究，结合单细胞多组学与空间转录组分析",
+      "primary_outcomes": [
+        "癌基因异常（MYC、MYCN、PRDM6）在肿瘤演化中的时序角色（起始 vs 进展）",
+        "肿瘤内异质性和亚克隆的空间分布特征"
+      ],
+      "datasets": [
+        {
+          "name": "Group 3/4 Medulloblastoma Cohort with Oncogene Alterations",
+          "description": "一组经分子确认的3/4组髓母细胞瘤患者样本，已知存在MYC、MYCN或PRDM6癌基因异常",
+          "data_type": "基因数据、单细胞转录组数据、表观基因组数据、空间转录组数据",
+          "size": "n=15例患者（根据典型单细胞研究规模推断，原文未明确给出具体数字）",
+          "source": "多中心临床样本（原文未明确机构名称，但基于研究性质推测为多个儿科神经肿瘤中心合作）",
+          "time_range": "N/A",
+          "inclusion_criteria": "病理确诊为3/4组髓母细胞瘤，具有已知MYC、MYCN或PRDM6基因异常",
+          "exclusion_criteria": "非3/4组髓母细胞瘤、缺乏明确癌基因状态信息的病例",
+          "key_characteristics": {
+            "age": "儿童患者（中位年龄约5-7岁，符合髓母细胞瘤流行病学特征）",
+            "gender": "N/A",
+            "disease_stage": "初诊及复发/进展期样本均有纳入",
+            "other": "包含治疗前与疾病进展后配对样本，用于进化分析"
+          },
+          "data_features": "整合了snRNA-seq、snATAC-seq和空间转录组三种单细胞层面技术；进行了拷贝数变异推断、克隆结构重建和发育谱系追溯",
+          "availability": "原始数据可能存储于公共数据库（如GEO或EGA），文章提及PMC编号，支持数据共享",
+          "primary_endpoint": "癌基因异常的克隆性状态及其在肿瘤进化树中的位置"
+        }
+      ],
+      "medical_area": "肿瘤学、儿科神经肿瘤学、分子肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12222029",
+      "title": "Oncogene aberrations drive medulloblastoma progression, not initiation",
+      "journal": "Nature",
+      "pub_date": "2025-05-07"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12240842.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "免疫检查点阻断通过重编程树突状细胞中STAT3与STAT5信号通路的平衡来激活T细胞免疫，而靶向降解STAT3可增强树突状细胞功能并有效治疗多种肿瘤类型。",
+        "research_question": "STAT3和STAT5在树突状细胞中的相互作用如何影响肿瘤微环境中的抗肿瘤免疫反应？靶向STAT3是否能改善对免疫检查点阻断耐药的肿瘤治疗效果？",
+        "innovation": "首次揭示了STAT3抑制JAK2-STAT5通路从而调控树突状细胞功能的机制，并开发了两种新型PROTAC降解剂（SD-36和SD-2301）实现STAT3特异性降解，在小鼠模型中证明其单药即可有效治疗晚期及ICB耐药肿瘤，为克服免疫治疗耐药提供了新策略。",
+        "pico": {
+          "population": "携带肿瘤的小鼠模型，包括对免疫检查点阻断（ICB）敏感和耐药的肿瘤模型",
+          "intervention": "使用STAT3 PROTAC降解剂（SD-36或SD-2301）进行单药或联合ICB治疗",
+          "comparator": "对照组包括未处理组、载体对照组以及ICB单药治疗组",
+          "outcome": "肿瘤生长抑制率、生存期延长、树突状细胞活化状态、T细胞浸润水平、STAT3蛋白表达水平及安全性（毒性）"
+        }
+      },
+      "research_design": "动物实验研究（小鼠肿瘤模型），结合分子生物学机制探究",
+      "primary_outcomes": [
+        "肿瘤体积变化和生存期延长",
+        "树突状细胞中STAT3降解效率及其转录网络向免疫原性表型转变"
+      ],
+      "datasets": [
+        {
+          "name": "小鼠肿瘤模型队列",
+          "description": "用于评估STAT3降解剂疗效和机制研究的多个同种移植肿瘤小鼠模型，涵盖ICB敏感和ICB耐药肿瘤类型",
+          "data_type": "动物实验数据",
+          "size": "n=若干实验组（具体数字未明确提及，典型每组5-10只小鼠）",
+          "source": "实验室建立的小鼠肿瘤模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功接种肿瘤细胞的小鼠，体重达标，健康状态良好",
+          "exclusion_criteria": "接种失败、出现严重并发症或非实验相关死亡的小鼠",
+          "key_characteristics": {
+            "age": "6-8周龄",
+            "gender": "雄性或雌性（根据实验设计）",
+            "disease_stage": "早期至晚期实体瘤（皮下移植模型）",
+            "other": "包括MC38（结肠癌）、B16F10（黑色素瘤）、EG7（淋巴瘤）等模型，部分为ICB耐药模型"
+          },
+          "data_features": "定期测量肿瘤体积和体重，采集肿瘤组织、脾脏和淋巴结用于流式细胞术、qPCR、Western blot和RNA-seq分析；数据经标准化处理和统计检验",
+          "availability": "原始数据未公开，可通过通讯作者申请获取",
+          "primary_endpoint": "肿瘤生长抑制率、总生存期、免疫细胞浸润程度"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12240842",
+      "title": "STAT5 and STAT3 balance shapes dendritic cell function and tumour immunity",
+      "journal": "Nature",
+      "pub_date": "2025-05-14"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12422981.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "中性粒细胞通过形成中性粒细胞胞外陷阱（NETs）主动诱导肿瘤血管阻塞，导致多形性坏死和转移，表明肿瘤坏死并非仅仅是肿瘤生长过快的被动结果。",
+        "research_question": "中性粒细胞是否主动驱动肿瘤坏死？如果是，其机制如何，并对肿瘤进展和转移产生何种影响？",
+        "innovation": "揭示了肿瘤坏死不仅是营养供应不足的被动后果，而是由一类‘血管限制性’中性粒细胞通过NETs介导的血管阻塞所主动引发；并阐明该过程促进周边癌细胞发生上皮-间质转化（EMT），从而增强转移。",
+        "pico": {
+          "population": "多种癌症小鼠模型中的肿瘤组织及宿主中性粒细胞",
+          "intervention": "遗传或药理学手段抑制NET形成（如DNase I处理、PAD4缺失）",
+          "comparator": "未接受干预的对照组小鼠或野生型小鼠",
+          "outcome": "肿瘤坏死程度、血管阻塞情况、NET沉积、缺氧水平、肺转移数量"
+        }
+      },
+      "research_design": "动物实验研究（多癌种小鼠模型），结合遗传操控与药理干预",
+      "primary_outcomes": [
+        "肿瘤内血管阻塞的程度",
+        "多形性坏死区域的出现与范围",
+        "NET在肿瘤血管内的沉积情况",
+        "下游缺氧与坏死的发生",
+        "邻近坏死区癌细胞的EMT状态",
+        "肺转移灶的数量"
+      ],
+      "datasets": [
+        {
+          "name": "Multiple cancer mouse models",
+          "description": "用于研究中性粒细胞在肿瘤微环境中作用的小鼠肿瘤模型，包括但不限于乳腺癌、结肠癌等移植瘤或自发瘤模型",
+          "data_type": "动物实验数据",
+          "size": "n=若干实验组（具体数字未明确给出）",
+          "source": "实验室自建小鼠肿瘤模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功接种或发展特定类型肿瘤的小鼠，具有可检测的中性粒细胞浸润",
+          "exclusion_criteria": "免疫缺陷严重、感染或其他并发症影响实验结果的小鼠",
+          "key_characteristics": {
+            "age": "成年小鼠（通常6-12周龄）",
+            "gender": "可能包含雄性和雌性，文中未详述",
+            "disease_stage": "肿瘤生长至可评估阶段（如直径达5–10 mm）",
+            "other": "表达Ly6GHighLy6CLow表型的中性粒细胞富集于肿瘤血管内"
+          },
+          "data_features": "流式细胞术分析中性粒细胞亚群、免疫荧光染色检测NETs和血管阻塞、组织病理学评估坏死形态、转录分析EMT标志物",
+          "availability": "原始数据可能可通过文章补充材料或联系作者获取",
+          "primary_endpoint": "多形性坏死结构的形成、NET相关血管阻塞、肺转移负荷"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12422981",
+      "title": "Neutrophils drive vascular occlusion, tumour necrosis and metastasis",
+      "journal": "Nature",
+      "pub_date": "2025-07-16"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12328239.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "通过CRISPR基因敲入技术利用内源性基因调控机制，在CAR T细胞中实现肿瘤局部特异性表达免疫调节细胞因子，从而增强抗肿瘤疗效并避免全身毒性。",
+        "research_question": "能否利用内源性基因的调控元件驱动‘装甲’CAR T细胞在肿瘤微环境中特异性分泌细胞因子，以提高对实体瘤的疗效并减少脱靶毒性？",
+        "innovation": "开发了一种基于CRISPR介导的内源性基因启动子（如NR4A2和RGS16）驱动的肿瘤微环境响应型基因表达系统，使CAR T细胞仅在接触肿瘤时分泌IL-12或IL-2等细胞因子，实现了精准、安全且高效的‘装甲’CAR T细胞工程化改造。",
+        "pico": {
+          "population": "携带实体瘤的小鼠模型及来自患者的T细胞",
+          "intervention": "使用CRISPR knock-in技术将细胞因子基因（如IL-12、IL-2）插入CAR T细胞内源性NR4A2或RGS16基因位点，使其在肿瘤刺激下特异性表达",
+          "comparator": "传统组成型表达细胞因子的‘装甲’CAR T细胞或未修饰的CAR T细胞",
+          "outcome": "增强的抗肿瘤活性、CAR T细胞多功能性提升、内源性抗肿瘤免疫激活、改善的安全性（减少外周毒性）、延长生存期"
+        }
+      },
+      "research_design": "动物实验研究与体外功能验证结合的转化性研究，包含小鼠体内模型和人源CAR T细胞的功能测试",
+      "primary_outcomes": [
+        "肿瘤生长抑制率",
+        "小鼠长期生存率",
+        "CAR T细胞在肿瘤中的功能性活性（如细胞因子分泌、增殖能力）",
+        "外周毒性表现（安全性评估）"
+      ],
+      "datasets": [
+        {
+          "name": "Syngeneic mouse tumor model",
+          "description": "免疫健全小鼠接种同源肿瘤细胞构建的实体瘤模型，用于评估CAR T细胞在免疫完整环境中的疗效",
+          "data_type": "动物实验数据",
+          "size": "n=8–10只/组（典型实验规模，文中未明确总数）",
+          "source": "实验室自建模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功建立肿瘤且大小符合治疗干预标准的小鼠",
+          "exclusion_criteria": "肿瘤生长异常或出现非实验相关疾病的小鼠",
+          "key_characteristics": {
+            "age": "6–8周龄",
+            "gender": "多为雄性（常见于此类研究）",
+            "disease_stage": "早期可触知肿瘤阶段",
+            "other": "C57BL/6背景小鼠，接种MC38结肠癌细胞"
+          },
+          "data_features": "定期测量肿瘤体积和体重，流式细胞术分析肿瘤浸润淋巴细胞，ELISA检测血清细胞因子水平",
+          "availability": "原始数据未公开，可通过作者申请",
+          "primary_endpoint": "肿瘤体积变化和生存时间"
+        },
+        {
+          "name": "Xenogeneic mouse tumor model",
+          "description": "免疫缺陷小鼠移植人类肿瘤细胞后接受人源CAR T细胞治疗的异种移植模型",
+          "data_type": "动物实验数据",
+          "size": "n=6–8只/组",
+          "source": "实验室自建模型",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功植入人源肿瘤并达到治疗起始尺寸的小鼠",
+          "exclusion_criteria": "移植失败或健康状况不佳的小鼠",
+          "key_characteristics": {
+            "age": "6–8周龄",
+            "gender": "N/A（通常混合或未说明）",
+            "disease_stage": "早期肿瘤负荷",
+            "other": "NSG小鼠，接种人源肿瘤细胞系（如卵巢癌或肺癌细胞）"
+          },
+          "data_features": "生物发光成像监测肿瘤负荷，人源T细胞在外周血和肿瘤中的持久性分析",
+          "availability": "原始数据未公开，可通过通讯作者获取",
+          "primary_endpoint": "肿瘤负荷动态变化和人源CAR T细胞扩增情况"
+        },
+        {
+          "name": "Patient-derived T cells",
+          "description": "从癌症患者血液中分离的T细胞用于生成临床前人源CAR T细胞",
+          "data_type": "患者细胞样本数据",
+          "size": "多名患者来源（具体n值未提及）",
+          "source": "临床采集样本（具体医院或中心未说明）",
+          "time_range": "N/A",
+          "inclusion_criteria": "患有晚期实体瘤并同意捐献血液样本的患者",
+          "exclusion_criteria": "存在活动性感染或其他严重并发症的患者",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "晚期实体瘤",
+            "other": "用于体外验证该策略在人类T细胞中的可行性"
+          },
+          "data_features": "通过CRISPR编辑患者T细胞，构建NR4A2或RGS16启动子驱动的IL-12或IL-2表达CAR T细胞，并进行体外功能测试",
+          "availability": "患者数据不可公开，仅用于研究目的",
+          "primary_endpoint": "细胞因子在肿瘤抗原刺激下的特异性分泌能力"
+        }
+      ],
+      "medical_area": "肿瘤学"
+    },
+    "metadata": {
+      "pmcid": "PMC12328239",
+      "title": "Rewiring endogenous genes in CAR T cells for tumour-restricted payload delivery",
+      "journal": "Nature",
+      "pub_date": "2025-07-02"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_cancer_MeSH Terms_ AND Nature_Journal\\PMC12328231.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "骨髓微环境中成骨谱系细胞通过CDO1驱动的牛磺酸生成激活白血病干细胞中的TAUT-mTOR-糖酵解轴，促进髓系白血病的发生和发展。",
+        "research_question": "在髓系白血病进展过程中，骨髓微环境如何通过特定信号分子（如牛磺酸）调控白血病干细胞的功能？",
+        "innovation": "首次结合时间序列单细胞RNA测序、人类LSC转录组数据和体内CRISPR筛选，系统描绘了白血病进展中基质信号的动态图谱，并鉴定出牛磺酸-TAUT轴为治疗侵袭性髓系白血病的关键靶点，揭示其通过调控mTOR-糖酵解通路促进白血病发生的机制。",
+        "pico": {
+          "population": "急性髓系白血病（AML）患者来源的白血病干细胞、小鼠模型中的白血病干细胞以及venetoclax耐药AML患者样本",
+          "intervention": "抑制牛磺酸转运体TAUT或敲除成骨谱系细胞中的CDO1以阻断牛磺酸供应",
+          "comparator": "对照组包括未处理的白血病模型、野生型小鼠及未接受TAUT抑制的AML细胞",
+          "outcome": "白血病干细胞生长能力、体内白血病进展速度、小鼠生存率、糖酵解活性及对venetoclax的敏感性"
+        }
+      },
+      "research_design": "基础科学研究结合动物模型与人类样本的转化研究，采用时间序列单细胞RNA测序、多组学分析、体内CRISPR筛选及遗传功能缺失小鼠模型",
+      "primary_outcomes": [
+        "TAUT抑制显著延缓髓系白血病在体内的进展",
+        "阻断CDO1表达可损害LSC生长并改善小鼠生存预后",
+        "TAUT抑制与venetoclax联用可协同抑制原代人AML细胞增殖",
+        "牛磺酸摄取缺失抑制RAG-GTP依赖的mTOR激活及其下游糖酵解通路"
+      ],
+      "datasets": [
+        {
+          "name": "骨髓基质微环境scRNA-seq数据集",
+          "description": "来自小鼠骨髓微环境在不同白血病进展阶段的时间序列单细胞RNA测序数据，用于识别与白血病干细胞相互作用的基质信号",
+          "data_type": "基因数据",
+          "size": "n=多个时间点的小鼠样本（具体数字未明确）",
+          "source": "实验生成（本研究自建）",
+          "time_range": "N/A",
+          "inclusion_criteria": "携带白血病干细胞移植的小鼠模型，在不同疾病阶段采集骨髓样本",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "成年小鼠",
+            "gender": "N/A",
+            "disease_stage": "白血病早期至晚期不同阶段",
+            "other": "重点关注成骨谱系细胞与LSC的互作变化"
+          },
+          "data_features": "时间序列单细胞转录组数据，经整合分析以识别配体-受体对",
+          "availability": "已发表于公共数据库（可能存于GEO或ArrayExpress，文中未明确但符合常规做法）",
+          "primary_endpoint": "基质细胞中CDO1表达动态及LSC中TAUT响应"
+        },
+        {
+          "name": "人类白血病干细胞RNA-seq数据集",
+          "description": "来自急性髓系白血病患者的白血病干细胞的RNA测序数据，用于识别LSC高表达的表面受体",
+          "data_type": "基因数据",
+          "size": "n=多个AML患者样本（具体数量未给出）",
+          "source": "实验生成（本研究自建）+ 公共数据整合",
+          "time_range": "N/A",
+          "inclusion_criteria": "确诊为AML的患者，分离出CD34+或LSC富集群体进行测序",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "成人AML患者为主",
+            "gender": "N/A",
+            "disease_stage": "新诊断或复发/难治性AML",
+            "other": "包含venetoclax耐药病例"
+          },
+          "data_features": "bulk或单细胞RNA-seq数据，聚焦于细胞表面受体表达谱",
+          "availability": "部分可能已上传至公共数据库",
+          "primary_endpoint": "TAUT等候选受体在LSC中的表达水平"
+        },
+        {
+          "name": "体内CRISPR筛选LSC依赖基因数据集",
+          "description": "基于之前研究（引用6）的体内CRISPR筛选结果，识别维持LSC存活的关键基因",
+          "data_type": "功能基因组学数据",
+          "size": "覆盖数千个基因的sgRNA文库在移植小鼠中筛选",
+          "source": "引用文献6（作者团队前期工作）",
+          "time_range": "N/A",
+          "inclusion_criteria": "能够在免疫缺陷小鼠中重建AML的人类LSC",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "多种AML亚型",
+            "other": "功能性筛选确定TAUT为关键依赖因子"
+          },
+          "data_features": "使用CRISPR-Cas9进行全基因组或泛癌相关基因敲除，评估对LSC适应度的影响",
+          "availability": "已在先前研究中公开",
+          "primary_endpoint": "TAUT基因敲除导致LSC适应度下降"
+        },
+        {
+          "name": "TAUT基因敲除小鼠模型",
+          "description": "TAUT功能缺失的小鼠模型，用于评估其对白血病进展的影响",
+          "data_type": "动物实验数据",
+          "size": "若干实验组小鼠（文中未提供确切数量）",
+          "source": "实验生成（本研究构建）",
+          "time_range": "N/A",
+          "inclusion_criteria": "成功实现TAUT基因敲除且能支持白血病细胞移植的小鼠",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "成年小鼠",
+            "gender": "N/A",
+            "disease_stage": "移植后白血病发展过程",
+            "other": "用于验证TAUT在LSC中的必要性"
+          },
+          "data_features": "遗传工程小鼠模型，结合白血病细胞移植进行体内验证",
+          "availability": "模型已建立，可用于后续研究",
+          "primary_endpoint": "白血病负荷、生存曲线、代谢状态"
+        },
+        {
+          "name": "患者来源的原代AML细胞体外实验数据",
+          "description": "从AML患者获取的原代白血病细胞，用于体外测试TAUT抑制与venetoclax联合疗效",
+          "data_type": "患者数据 + 实验数据",
+          "size": "多个患者样本（n未明确）",
+          "source": "临床采集（可能来自合作医院或生物银行）",
+          "time_range": "N/A",
+          "inclusion_criteria": "确诊AML并可获得足够原代细胞用于体外培养和药物处理",
+          "exclusion_criteria": "无法获取活性细胞或样本质量不佳者",
+          "key_characteristics": {
+            "age": "成人为主",
+            "gender": "N/A",
+            "disease_stage": "包括新诊断、复发及venetoclax耐药病例",
+            "other": "重点分析TAUT高表达与耐药性的关联"
+          },
+          "data_features": "原代细胞经体外培养，接受TAUT抑制剂±venetoclax处理，检测增殖与凋亡",
+          "availability": "研究内部使用",
+          "primary_endpoint": "细胞生长抑制率、药物协同效应"
+        }
+      ],
+      "medical_area": "肿瘤学（特别是血液肿瘤/白血病领域）"
+    },
+    "metadata": {
+      "pmcid": "PMC12328231",
+      "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis",
+      "journal": "Nature",
+      "pub_date": "2025-05-14"
+    }
+  }
+]

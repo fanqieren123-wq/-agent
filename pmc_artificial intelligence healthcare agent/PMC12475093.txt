@@ -1,0 +1,1131 @@
+Vision transformer-powered conversational agent for real-time Indian Sign Language e-governance accessibility
+Scientific Reports | DOI: 10.1038/s41598-025-12667-3 | PMC12475093 | Published: 2025-09-26
+
+Abstract
+This paper presents a vision transformer-based, context-aware, real-time Indian Sign Language (ISL) conversational agent designed to enhance digital accessibility for India’s Deaf and Hard-of-Hearing community within e-governance services. The system supports continuous sign language recognition, from isolated words to full ISL sentences, and delivers information and services directly in sign language. A domain-specific ISL video dataset, incorporating diverse signing styles and environments, addresses ISL’s low-resource challenges, enabling robust, scalable real-world deployment. The hybrid architecture, combining convolutional neural networks with vision transformer models, effectively handles ISL’s spatial–temporal complexities, maintaining reliability even with complex queries. A dynamic context-response mapping engine uses contextual data to increase accuracy, particularly for ambiguous inputs. The modular design ensures efficient scalability, facilitating seamless integration of new services. System evaluations, including stress testing and usability studies, confirmed its effectiveness in enabling real-time, inclusive digital interactions. Under optimized conditions, the system achieved 97.5% accuracy, a mean response time of 6.53 s, and an average system usability score of 71.83, significantly advancing digital inclusion in India.
+
+Introduction
+Conversational agents (CAs), or chatbots, improve user interactions across various domains, including healthcare, education, banking, and commercial sectors1–6. To enhance inclusivity, AI-driven systems must specifically address diverse accessibility needs, particularly in critical areas such as healthcare and education7,8. Unlike typical conversational agents, which focus primarily on text or speech, the proposed ISL conversational agent (ISL-CA) uniquely addresses the gestural and linguistic needs of ISL users, enabling accessible interactions. Despite offering numerous digital services, India’s e-governance platform, UMANG9, remains predominantly text- and speech-based, significantly limiting accessibility for ISL-dependent Deaf and Hard-of-Hearing (DHH) users. This research introduces a conversational system providing accurate, real-time ISL interactions tailored specifically for e-governance railway-related services.
+Challenges persist in open-ended conversations10,11 and limited conversational abilities can frustrate users12. CA design focuses on generating accurate responses to user inputs, which are typically processed as text. Researchers have enhanced CAs with features such as emotional recognition13, topic awareness14, and external knowledge incorporation15, and personalized user profiles16, to ensure meaningful, consistent responses. Innovations such as integrating extra gates in LSTM/GRU mechanisms17,18, employing multiple encoders, and optimizing objective functions have further improved conversational scenarios19. Recent advancements in continuous sign language recognition (CSLR) have integrated hybrid deep learning models such as convolutional neural networks (CNNs) and transformers to enhance sequence learning and real-time gesture processing20,21. Variable-length coding and object detection methods enhance performance for dynamic gestures, enabling systems to handle complex queries efficiently22.
+The DHH community experiences unique cultural and linguistic identities alongside significant digital service barriers23,24. Sign language conversational agents using real-time video recognition offer transformative communication opportunities, promoting greater autonomy25. Global sign languages, including ISL, possess distinct linguistic structures with iconic forms reflecting meanings directly26,27.
+Despite advancements, ISL-based real-time systems for comprehensive e-governance applications are underexplored, often focusing on isolated signs and lacking sufficiently extensive datasets for realistic application scenarios28. This research addresses these gaps by integrating continuous ISL recognition, context-aware responses, and user-focused design into a scalable conversational system tailored explicitly for e-governance. The central aim of this research is to design, implement, and evaluate a horizontally scalable conversational agent that supports bidirectional ISL interactions, significantly advancing digital accessibility for India’s DHH community.
+The ISL-CA presents the following core innovations:
+Real-time continuous, context-aware ISL recognition tailored for complex e-governance scenarios.A domain-specific ISL video dataset for Indian e-governance services, addressing resource challenges and enhancing accuracy.A hybrid CNN–transformer architecture for effective ISL spatial‒temporal modeling is coupled with a context-aware response engine for accurate communication.A modular design enabling easy scalability and integration with future e-governance services.
+Real-time continuous, context-aware ISL recognition tailored for complex e-governance scenarios.
+A domain-specific ISL video dataset for Indian e-governance services, addressing resource challenges and enhancing accuracy.
+A hybrid CNN–transformer architecture for effective ISL spatial‒temporal modeling is coupled with a context-aware response engine for accurate communication.
+A modular design enabling easy scalability and integration with future e-governance services.
+
+Background
+The development of these systems faces challenges such as specialized sign language datasets, the consideration of target user demographics, and the impact of video quality on recognition accuracy.
+Sign language recognition leverages machine learning to facilitate communication for DHH users. Systems such as SignGuide use avatar-based interfaces for accessible museum interactions, highlighting applications in education and cultural contexts29. Lightweight transformer models enhance accessible sign language-to-text tools30. Traditionally, recurrent neural networks (RNNs) model temporal dependencies within gesture sequences, whereas convolutional neural networks (CNNs) effectively capture spatial context31. Dual-path background removal methods have further improved gesture isolation, enhancing recognition generalization across dynamic scenarios32.
+Recent studies have demonstrated that hybrid models that combine different deep learning architectures, including CNNs and transformers, effectively process spatial‒temporal features of continuous sign gestures, improving recognition accuracy across dynamic contexts33–35. Deep learning-based CSLR often involves investigative learning for encoding short-term spatial details, sequence learning for capturing long-term context, and alignment learning to ensure accurate synchronization between video clips and glosses. Initially, designed for language tasks, transformers were found to have significant utility in sequence modeling because of their self-attention mechanisms36. Encoder models such as BERT with cross-attention37, RoBERTa, BigBird, and decoder models such as GPT have been leveraged with notable success. In tasks requiring complex machine translation, encoder and decoder models are used, with state-of-the-art architectures such as BART, T5, and the switching transformer at the forefront. Encoder-decoder-based attention networks have been explored and have since given way to more advanced techniques, such as connectionist temporal classification (CTC) loss, replacing earlier hidden Markov model (HMM)-based alignment and decoding techniques. Hybrid models that integrate CNNs with transformers have demonstrated the ability to scale sign recognition for real-world scenarios, offering responses that meet diverse linguistic and cultural needs38,39. Hybrid models that combine CNN and LSTM architectures have shown significant improvements in accuracy for complex sequences, particularly when optimized through hybrid algorithms40. Hybrid optimizers and transformer-based systems have demonstrated the ability to handle diverse linguistic structures and regional variations41.
+Recent continuous ISL recognition approaches fall primarily into two categories: sensor-based systems and vision-based methods. Sensor-based studies, such as the CapsNet model utilizing wearable inertial measurement units (IMUs), reported high accuracy (94%) but required specialized hardware, restricting practical scalability and accessibility42. Similarly, Sharma et al.43 applied transfer learning to IMU data for continuous ISL, but their approach lacked real-time evaluation and depended heavily on hardware-intensive setups, limiting their suitability for widespread e-governance deployment.
+Vision-based methods remove hardware dependencies, significantly enhancing user convenience. LiST integrates multiple modalities—hand orientation, gestures, and facial expressions—using an Inception V3 and LSTM architecture, achieving high accuracy (91.2%) yet remaining strictly unidirectional (sign-to-text/audio) without demonstrating real-time scalability (K A et al., 2023). A research leveraged MediaPipe Holistic landmarks with LSTM, achieving 88.23% accuracy but omitting detailed latency metrics and offering no conversational interaction44. Geetha et al.45, using SignFlow’s RGB-pose transformer approach, reported improved WER (19%) and device compatibility but lacked bidirectional dialog capabilities and real-world scalability assessment. Another research uses Sign Query Attention and task-adaptive pretraining for continuous Indian Sign Language recognition [Alonysius et al., 2025] Unlike existing ISL recognition methods, which focus predominantly on static and isolated gesture recognition46–48, our ISL-CA system uniquely supports continuous and context-aware ISL recognition and is suitable for complex real-time interactions. Furthermore, unlike recent vision-based methods45, which demonstrate promising accuracy but lack bidirectional interaction capabilities, our solution explicitly integrates a hybrid CNN–transformer model and context-aware response mapping to support two-way sign communication tailored for e-governance.
+Thus, three critical gaps remain unresolved in the existing ISL literature: (i) the absence of bidirectional ISL interactions, (ii) the lack of reproducible real-time latency under scalable conditions, and (iii) the minimal integration of domain-specific ISL vocabulary for e-governance applications. ISL-CA addresses these gaps explicitly by implementing a hybrid CNN–transformer architecture coupled with a context-aware response engine trained on a domain-specific ISL dataset (38,539 clips), uniquely enabling fluent sign-to-sign conversations for specific public e-services (Indian Railways and e-RaktKosh). Rigorous testing demonstrated stable median latencies below 6.5 s for up to 20 concurrent users through Kubernetes-based horizontal scaling, with a usability (SUS) score above the standard threshold of 70, clearly indicating user acceptance and deployment viability.
+A comparative analysis of CNNs and transformers in the context of ISL reveals their distinct strengths. CNNs are computationally efficient and excel in capturing local spatial features from frames, making them suitable for real-time systems and resource-constrained environments. However, they struggle with capturing long-term dependencies inherent in dynamic sign gestures. Transformers, on the other hand, handle temporal modeling more effectively through self-attention mechanisms, which allow them to capture the global context across video frames. While transformers typically require more computational resources and training data, their ability to model complex spatiotemporal dependencies makes them better suited for recognizing nuanced ISL gestures, especially those with overlapping motion and facial expressions.
+India’s e-governance services are under a single platform, UMANG (https://web.umang.gov.in/). This aggregation platform offers client applications for various operating systems and is interconnected with a backend system that provides access to over 2000 government services (Fig. 1).
+Fig. 1UMANG platform overview (adapted from India Stack, n.d.)
+UMANG platform overview (adapted from India Stack, n.d.)
+The ISL Conversational Agent on the UMANG platform is currently being piloted with two prominent e-governance services: Indian Railways and ERaktkosh. This strategic selection demonstrates the chatbot’s adaptability by encompassing diverse application domains—transportation and healthcare—which ensures a diverse dataset and broader societal impact49,50. Specifically, the Indian Railways service provides real-time information such as train status, station updates, and train arrival alerts, which are specially added services to cater to the requirements of the DHH51 to avoid missing trains because they do not hear station announcements and schedule details, whereas the ERaktkosh platform offers essential services such as blood bank searches and live blood inventory monitoring, showcasing the chatbot’s ability to handle time-sensitive and impactful digital interactions. The UMANG platform, while providing unified access to over 1200 government services, currently lacks integrated accessibility solutions for the Deaf and Hard-of-Hearing (DHH) community. It is predominantly text- and speech-based, which creates barriers for sign language users in real-time interactions. From an accessibility standpoint, the absence of Indian Sign Language (ISL) interfaces limits inclusive participation, particularly in services requiring nuanced communication, such as healthcare, railways, and grievances.
+ISL-CA technical integration
+The proposed ISL-CA system interfaces with UMANG via RESTful APIs. Recognized ISL gestures are mapped to user intents, which are forwarded to UMANG’s existing API endpoints. The returned JSON responses are displayed along with ISL video clips, ensuring a full conversational loop in sign language.
+
+Sign language recognition
+Sign language recognition leverages machine learning to facilitate communication for DHH users. Systems such as SignGuide use avatar-based interfaces for accessible museum interactions, highlighting applications in education and cultural contexts29. Lightweight transformer models enhance accessible sign language-to-text tools30. Traditionally, recurrent neural networks (RNNs) model temporal dependencies within gesture sequences, whereas convolutional neural networks (CNNs) effectively capture spatial context31. Dual-path background removal methods have further improved gesture isolation, enhancing recognition generalization across dynamic scenarios32.
+Recent studies have demonstrated that hybrid models that combine different deep learning architectures, including CNNs and transformers, effectively process spatial‒temporal features of continuous sign gestures, improving recognition accuracy across dynamic contexts33–35. Deep learning-based CSLR often involves investigative learning for encoding short-term spatial details, sequence learning for capturing long-term context, and alignment learning to ensure accurate synchronization between video clips and glosses. Initially, designed for language tasks, transformers were found to have significant utility in sequence modeling because of their self-attention mechanisms36. Encoder models such as BERT with cross-attention37, RoBERTa, BigBird, and decoder models such as GPT have been leveraged with notable success. In tasks requiring complex machine translation, encoder and decoder models are used, with state-of-the-art architectures such as BART, T5, and the switching transformer at the forefront. Encoder-decoder-based attention networks have been explored and have since given way to more advanced techniques, such as connectionist temporal classification (CTC) loss, replacing earlier hidden Markov model (HMM)-based alignment and decoding techniques. Hybrid models that integrate CNNs with transformers have demonstrated the ability to scale sign recognition for real-world scenarios, offering responses that meet diverse linguistic and cultural needs38,39. Hybrid models that combine CNN and LSTM architectures have shown significant improvements in accuracy for complex sequences, particularly when optimized through hybrid algorithms40. Hybrid optimizers and transformer-based systems have demonstrated the ability to handle diverse linguistic structures and regional variations41.
+Recent continuous ISL recognition approaches fall primarily into two categories: sensor-based systems and vision-based methods. Sensor-based studies, such as the CapsNet model utilizing wearable inertial measurement units (IMUs), reported high accuracy (94%) but required specialized hardware, restricting practical scalability and accessibility42. Similarly, Sharma et al.43 applied transfer learning to IMU data for continuous ISL, but their approach lacked real-time evaluation and depended heavily on hardware-intensive setups, limiting their suitability for widespread e-governance deployment.
+Vision-based methods remove hardware dependencies, significantly enhancing user convenience. LiST integrates multiple modalities—hand orientation, gestures, and facial expressions—using an Inception V3 and LSTM architecture, achieving high accuracy (91.2%) yet remaining strictly unidirectional (sign-to-text/audio) without demonstrating real-time scalability (K A et al., 2023). A research leveraged MediaPipe Holistic landmarks with LSTM, achieving 88.23% accuracy but omitting detailed latency metrics and offering no conversational interaction44. Geetha et al.45, using SignFlow’s RGB-pose transformer approach, reported improved WER (19%) and device compatibility but lacked bidirectional dialog capabilities and real-world scalability assessment. Another research uses Sign Query Attention and task-adaptive pretraining for continuous Indian Sign Language recognition [Alonysius et al., 2025] Unlike existing ISL recognition methods, which focus predominantly on static and isolated gesture recognition46–48, our ISL-CA system uniquely supports continuous and context-aware ISL recognition and is suitable for complex real-time interactions. Furthermore, unlike recent vision-based methods45, which demonstrate promising accuracy but lack bidirectional interaction capabilities, our solution explicitly integrates a hybrid CNN–transformer model and context-aware response mapping to support two-way sign communication tailored for e-governance.
+Thus, three critical gaps remain unresolved in the existing ISL literature: (i) the absence of bidirectional ISL interactions, (ii) the lack of reproducible real-time latency under scalable conditions, and (iii) the minimal integration of domain-specific ISL vocabulary for e-governance applications. ISL-CA addresses these gaps explicitly by implementing a hybrid CNN–transformer architecture coupled with a context-aware response engine trained on a domain-specific ISL dataset (38,539 clips), uniquely enabling fluent sign-to-sign conversations for specific public e-services (Indian Railways and e-RaktKosh). Rigorous testing demonstrated stable median latencies below 6.5 s for up to 20 concurrent users through Kubernetes-based horizontal scaling, with a usability (SUS) score above the standard threshold of 70, clearly indicating user acceptance and deployment viability.
+A comparative analysis of CNNs and transformers in the context of ISL reveals their distinct strengths. CNNs are computationally efficient and excel in capturing local spatial features from frames, making them suitable for real-time systems and resource-constrained environments. However, they struggle with capturing long-term dependencies inherent in dynamic sign gestures. Transformers, on the other hand, handle temporal modeling more effectively through self-attention mechanisms, which allow them to capture the global context across video frames. While transformers typically require more computational resources and training data, their ability to model complex spatiotemporal dependencies makes them better suited for recognizing nuanced ISL gestures, especially those with overlapping motion and facial expressions.
+
+Unified Mobile Application for a New-age Governance (UMANG) platform
+India’s e-governance services are under a single platform, UMANG (https://web.umang.gov.in/). This aggregation platform offers client applications for various operating systems and is interconnected with a backend system that provides access to over 2000 government services (Fig. 1).
+Fig. 1UMANG platform overview (adapted from India Stack, n.d.)
+UMANG platform overview (adapted from India Stack, n.d.)
+The ISL Conversational Agent on the UMANG platform is currently being piloted with two prominent e-governance services: Indian Railways and ERaktkosh. This strategic selection demonstrates the chatbot’s adaptability by encompassing diverse application domains—transportation and healthcare—which ensures a diverse dataset and broader societal impact49,50. Specifically, the Indian Railways service provides real-time information such as train status, station updates, and train arrival alerts, which are specially added services to cater to the requirements of the DHH51 to avoid missing trains because they do not hear station announcements and schedule details, whereas the ERaktkosh platform offers essential services such as blood bank searches and live blood inventory monitoring, showcasing the chatbot’s ability to handle time-sensitive and impactful digital interactions. The UMANG platform, while providing unified access to over 1200 government services, currently lacks integrated accessibility solutions for the Deaf and Hard-of-Hearing (DHH) community. It is predominantly text- and speech-based, which creates barriers for sign language users in real-time interactions. From an accessibility standpoint, the absence of Indian Sign Language (ISL) interfaces limits inclusive participation, particularly in services requiring nuanced communication, such as healthcare, railways, and grievances.
+ISL-CA technical integration
+The proposed ISL-CA system interfaces with UMANG via RESTful APIs. Recognized ISL gestures are mapped to user intents, which are forwarded to UMANG’s existing API endpoints. The returned JSON responses are displayed along with ISL video clips, ensuring a full conversational loop in sign language.
+
+Architecture and implementation
+The ISL-CA architecture consists of a front-end interface, model engine, and chat engine. The deployment combines cloud-based hosting with an on-premises GPU infrastructure, optimizing resource utilization and cost management (Fig. 2). The key benefits include the following:
+Optimized Resource Utilization: Lightweight tasks are handled by Firebase, whereas GPU-intensive tasks run on dedicated servers.Cost-effectiveness: Compared with fully cloud-based setups, the on-premises GPU infrastructure provides significant savings, especially during testing.Scalability: The system scales dynamically with demand, as demonstrated in stress tests.
+Optimized Resource Utilization: Lightweight tasks are handled by Firebase, whereas GPU-intensive tasks run on dedicated servers.
+Cost-effectiveness: Compared with fully cloud-based setups, the on-premises GPU infrastructure provides significant savings, especially during testing.
+Scalability: The system scales dynamically with demand, as demonstrated in stress tests.
+Fig. 2ISL-CA hybrid deployment overview.
+ISL-CA hybrid deployment overview.
+The ISL-CA system adopts a hybrid deployment architecture for balancing performance, scalability, and cost-effectiveness. It integrates Firebase Cloud Hosting for front-end and static content delivery and on-premises A6000 GPU servers for computationally intensive video inference.
+Key components:
+Client Interface: This interface handles video capture, calibration, and preprocessing (frame size normalization, orientation correction) via Mediapipe and TensorFlow.js, reducing the server load.
+Firebase Setup:
+Cloud Firestore: Used to manage user session states and interaction logs.Firebase Hosting: Delivers the web interface and static ISL video response files with CDN support.
+Queue Management:Incoming video requests are queued in a Redis-backed FIFO buffer.The queue handles dynamic load redistribution across available GPU instances.Each request carries a unique session ID with status and priority tagging for error recovery and consistent delivery.Backend Coordination:FastAPI services on the GPU server orchestrate inference and response mapping tasks.The queued jobs are processed via CUDA-parallelized pipelines, with real-time metrics logged via the Prometheus and Grafana dashboards.
+Client Interface: This interface handles video capture, calibration, and preprocessing (frame size normalization, orientation correction) via Mediapipe and TensorFlow.js, reducing the server load.
+Firebase Setup:
+Cloud Firestore: Used to manage user session states and interaction logs.Firebase Hosting: Delivers the web interface and static ISL video response files with CDN support.
+Cloud Firestore: Used to manage user session states and interaction logs.
+Firebase Hosting: Delivers the web interface and static ISL video response files with CDN support.
+Queue Management:Incoming video requests are queued in a Redis-backed FIFO buffer.The queue handles dynamic load redistribution across available GPU instances.Each request carries a unique session ID with status and priority tagging for error recovery and consistent delivery.
+Incoming video requests are queued in a Redis-backed FIFO buffer.
+The queue handles dynamic load redistribution across available GPU instances.
+Each request carries a unique session ID with status and priority tagging for error recovery and consistent delivery.
+Backend Coordination:FastAPI services on the GPU server orchestrate inference and response mapping tasks.The queued jobs are processed via CUDA-parallelized pipelines, with real-time metrics logged via the Prometheus and Grafana dashboards.
+FastAPI services on the GPU server orchestrate inference and response mapping tasks.
+The queued jobs are processed via CUDA-parallelized pipelines, with real-time metrics logged via the Prometheus and Grafana dashboards.
+The ISL-CA interface and prerecorded video responses are hosted on Firebase’s cloud infrastructure, enabling efficient content delivery and scalability. Computationally intensive ISL inference runs on dedicated GPU servers equipped with A6000 GPUs, balancing cost and performance. Dynamic instance allocation with a queue management system ensures consistent response times during peak usage. On the client side, tasks such as video calibration, user feedback collection, and preprocessing (e.g., frame size adjustment and orientation correction) are performed in the browser via Mediapipe and TensorFlow. This distributed approach reduces the server load, utilizes client device resources efficiently, and enhances the overall scalability and responsiveness.
+Figure 3 shows the ISL-CA architecture. User interaction begins with a video query captured at optimal resolution and frame rates to ensure accurate gesture representation. A calibration mechanism ensures that the user’s position and lighting are suitable, reducing recognition errors. The processed video is uploaded to GPU servers for further processing and recognition. The front end prioritizes accessibility and intuitive interactions. Universal design principles address regional and cultural variations in ISL, offering real-time feedback, intuitive navigation, and visual cues52,53. The interface facilitates bidirectional video conversations with a user-friendly recording feature and guidance system for optimal positioning. Real-time feedback is displayed in the notification area, and ISL representations for UI components are available on hover or touch. Automated responses using prerecorded videos provide instant feedback, whereas external APIs allow ISL-CA to function as a comprehensive multimedia platform, integrating with numerous services and data types.
+Fig. 3ISL-CA architecture.
+ISL-CA architecture.
+The static recognition module handles alphabets and numbers, enhancing tasks such as form filling. Mediapipe and TensorFlow.js enable local processing, reduce the server load, and improve real-time performance. The module is context aware, automatically switching between alphabets and numbers on the basis of the input field, such as phone numbers or names. Features such as autocorrection and predictive text further enhance usability, minimize errors, and streamline the input process, contributing to a more intuitive and user-friendly experience. The video query undergoes preprocessing for alignment correction before passing through the hybrid model. This deep learning architecture, designed for continuous sign language recognition, employs the following:
+CNNs for extracting spatial features from video frames.Transformers for analyzing temporal and sequential gesture patterns, generating glosses that represent recognized signs.
+CNNs for extracting spatial features from video frames.
+Transformers for analyzing temporal and sequential gesture patterns, generating glosses that represent recognized signs.
+The model’s key innovation, cross-modal relative attention (CMRA), facilitates complex information exchange across modalities (e.g., hand gestures and facial expressions), improving recognition accuracy.
+The Chat Engine coordinates ISL-CA functionalities to deliver contextually appropriate responses. After the model engine processes the video input and generates a sequence of glosses, the contextual response mapping engine correlates these glosses with the most relevant response from the system’s database. The response is determined by analyzing keywords and contextual information within the ISL gloss sequence. This ensures that users receive precise and contextually relevant responses, which are essential for effective communication. The Chat Engine manages the answer video indexing process, which identifies and retrieves prerecorded videos that correspond to the recognized sign language glosses. The most relevant videos are displayed to the user, providing immediate feedback and enhancing the user experience with real-time responses. It matches gloss sequences with relevant database responses, retrieves prerecorded videos and integrates real-time data via APIs (e.g., UMANG and API Setu). This ensures accuracy and relevance in responses (Fig. 4). Interaction logic is managed by a JSON-based chat-flow tree, which supports modular updates. This allows ISL-CA to adapt to evolving services and user needs.
+Fig. 4Answer framing with real-time data integration.
+Answer framing with real-time data integration.
+
+Front‒end interface: query, response
+Figure 3 shows the ISL-CA architecture. User interaction begins with a video query captured at optimal resolution and frame rates to ensure accurate gesture representation. A calibration mechanism ensures that the user’s position and lighting are suitable, reducing recognition errors. The processed video is uploaded to GPU servers for further processing and recognition. The front end prioritizes accessibility and intuitive interactions. Universal design principles address regional and cultural variations in ISL, offering real-time feedback, intuitive navigation, and visual cues52,53. The interface facilitates bidirectional video conversations with a user-friendly recording feature and guidance system for optimal positioning. Real-time feedback is displayed in the notification area, and ISL representations for UI components are available on hover or touch. Automated responses using prerecorded videos provide instant feedback, whereas external APIs allow ISL-CA to function as a comprehensive multimedia platform, integrating with numerous services and data types.
+Fig. 3ISL-CA architecture.
+ISL-CA architecture.
+
+Model engine
+The static recognition module handles alphabets and numbers, enhancing tasks such as form filling. Mediapipe and TensorFlow.js enable local processing, reduce the server load, and improve real-time performance. The module is context aware, automatically switching between alphabets and numbers on the basis of the input field, such as phone numbers or names. Features such as autocorrection and predictive text further enhance usability, minimize errors, and streamline the input process, contributing to a more intuitive and user-friendly experience. The video query undergoes preprocessing for alignment correction before passing through the hybrid model. This deep learning architecture, designed for continuous sign language recognition, employs the following:
+CNNs for extracting spatial features from video frames.Transformers for analyzing temporal and sequential gesture patterns, generating glosses that represent recognized signs.
+CNNs for extracting spatial features from video frames.
+Transformers for analyzing temporal and sequential gesture patterns, generating glosses that represent recognized signs.
+The model’s key innovation, cross-modal relative attention (CMRA), facilitates complex information exchange across modalities (e.g., hand gestures and facial expressions), improving recognition accuracy.
+
+Chat engine
+The Chat Engine coordinates ISL-CA functionalities to deliver contextually appropriate responses. After the model engine processes the video input and generates a sequence of glosses, the contextual response mapping engine correlates these glosses with the most relevant response from the system’s database. The response is determined by analyzing keywords and contextual information within the ISL gloss sequence. This ensures that users receive precise and contextually relevant responses, which are essential for effective communication. The Chat Engine manages the answer video indexing process, which identifies and retrieves prerecorded videos that correspond to the recognized sign language glosses. The most relevant videos are displayed to the user, providing immediate feedback and enhancing the user experience with real-time responses. It matches gloss sequences with relevant database responses, retrieves prerecorded videos and integrates real-time data via APIs (e.g., UMANG and API Setu). This ensures accuracy and relevance in responses (Fig. 4). Interaction logic is managed by a JSON-based chat-flow tree, which supports modular updates. This allows ISL-CA to adapt to evolving services and user needs.
+Fig. 4Answer framing with real-time data integration.
+Answer framing with real-time data integration.
+
+Methodology
+The researchers compiled a comprehensive Indian Sign Language (ISL) video dataset featuring a diverse range of signs and expressions (Table 1). The dataset includes recordings from multiple signers, enabling the model to learn from the variability in signing styles. To ensure model robustness, the curated ISL dataset contains video samples taken in both controlled (studio) and natural (home) settings. Each entry in the datasets indicates the number of signers, glosses, and video counts for each environment, and they are grouped by service domain (for example, Indian Railways, ERaktKosh). The number of separate clips, each featuring a signer delivering an ISL phrase or sentence pertinent to e-governance concerns, is referred to as the video count. Every unit in the chart, such as the gloss count and video count, refers to the total number of instances for each service type. The total number of videos refers to the number of individual sign videos across alphabets, numbers, words, and sentence datasets collected from multiple signers. During the video annotation process, discrepancies arose primarily in identifying gloss boundaries, interpreting similar-looking gestures, and assigning semantic labels in cases of ambiguous hand movements or coarticulation. These discrepancies were addressed through a structured consensus-driven approach. Each annotation was initially performed independently by two annotators with ISL proficiency. In cases of mismatch, the clips were flagged for group review involving a senior annotator and cross-checked against standardized ISL gloss dictionaries. Disagreements were resolved through moderated discussions to ensure consistency with gloss conventions and temporal boundaries. This iterative process improved the interannotator agreement and ensured the reliability of the annotated dataset. While the dataset captures a broad set of frequently used ISL signs relevant to e-governance, we acknowledge the underrepresentation of region-specific or low-frequency signs. These signs pose challenges during real-time recognition because of the limited training data.
+Table 1Data Set for ISL-CA.Alphabets and NumbersAlphabetNumbersCapturingenvironmentStudio (Nos.)Home (Nos.)Studio (Nos.)Home (Nos.)Video Dataset5200520020002000Image Dataset (Cropped from Video)9100910035003500Words and SentencesEraktkoshIndian RailwaysPassenger ServicesParcel ServicesUTSRail MadadDictionary count (Nos.):163102439577Gloss count (Nos.):226118101222166No. of signers (Nos.):1315888Number of Isolated word videos (Nos.):54081530439577Videos in studio environment (Nos.)29381770129617761096Videos in a home environment (Nos.)88145310151553283365Total videos in each service (Training)(Nos.)17,1608610285471994538Total number of training videos: (Nos.)38,539From training set gloss (Nos.)590505222830In-vocabulary (Nos.)1658042135Out of vocabulary (1 word) (Nos.)1656442135Out of vocabulary (2 words) (Nos.)1506442135Out of vocabulary (No answer) (Nos.)100401050Total videos in each service (Test)(Nos.)11707533581285Total Test Set Videos (Nos.)3566
+Data Set for ISL-CA.
+The ISL Conversational Agent was designed to serve the Indian Railways and e-RaktKosh domains, necessitating a dataset that included a diverse vocabulary, simplified sentence structures, and relevant question and answer content. Indian railway data cover train schedules, ticket bookings, and real-time station status, whereas e-RaktKosh focuses on blood bank management, including donor and inventory statuses. The dataset creation followed a strict protocol involving certified ISL interpreters and DHH individuals. The background, device, format, lighting, signer’s attention, posture, and facial expressions were considered during the recording to ensure clarity of the signed language and avoid obstructions such as matching backgrounds or skin tones. The dataset videos were recorded with controlled positioning (front facing from three angles), a standardized distance (1–2 m), and uniform lighting conditions in both the studio and home environments to reduce variability and ensure consistency.
+The vocabulary that was not present in the standardized ISL dictionary by the Indian Sign Language Research and Training Centre was developed through consultations with experts. At least two expert signers reviewed each video, and discrepancies were resolved through consensus. Video annotation is a crucial component in the effective training of multimedia systems that leverage video recognition. To preserve the integrity and accuracy of the gestures and signs, at least two expert signers reviewed each video in the dataset. Any discrepancies encountered in the annotations were resolved through consensus-driven discussions, including with additional ISL experts. If consensus was not reached due to variations in signing, the ISL videos were rerecorded. Since our system is intended to work in real time, training and testing use a mix of the following three levels of background environments.
+Simple backgrounds: Controlled environments with minimal visual distractions.Moderately complex backgrounds: Environments with mild visual complexity that simulate typical real-world conditions.Highly complex backgrounds: Environments with significant visual distractions for testing the robustness of ISL-CA under challenging backgrounds.
+Simple backgrounds: Controlled environments with minimal visual distractions.
+Moderately complex backgrounds: Environments with mild visual complexity that simulate typical real-world conditions.
+Highly complex backgrounds: Environments with significant visual distractions for testing the robustness of ISL-CA under challenging backgrounds.
+Figure 5 shows an example of an ISL query for railways, and the lower image shows the system’s ability to interpret and respond to complex sign language queries in real time.
+Fig. 5(Top) ISL Query: "One ticket travel person number how many?" (Bottom) ISL Response: "General-quota- you- ticket- book- maximum- people- include- how much- 6- limit- next- T + A + T + K + A + L- quota- this- howmuch- 4- limit"z.
+(Top) ISL Query: "One ticket travel person number how many?" (Bottom) ISL Response: "General-quota- you- ticket- book- maximum- people- include- how much- 6- limit- next- T + A + T + K + A + L- quota- this- howmuch- 4- limit"z.
+The testing scenarios were designed to assess the robustness and accuracy of the ISL-CA system under real-world conditions. A total of 174 test samples were selected across various scenarios, incorporating variations in signers, glosses, and background complexity. These scenarios provide insights into the system’s average performance across different levels of linguistic familiarity and environmental complexity54. Given the hybrid cloud-on-premise architecture and the real-time response goals of ISL-CA, evaluating the system’s scalability and robustness under varying concurrent load conditions is essential. Parallel load testing was intended to validate the system’s queue management strategy (section “Chat engine”) and assess potential performance bottlenecks when GPU memory saturation occurs. To assess scalability, ISL-CA underwent stress testing with 50–98 concurrent ISL query connections over a 30-min window, simulating peak usage scenarios.
+Three contextual response mapping methods with three hybrid models (nine combinations) were compared. The contextual response mapping included.
+CBF: Context-based flow: Keywords within user queries were used to determine the conversational context, with confidence levels adjusted as additional relevant or conflicting keywords were detected.CGF: Context generalized flow: Responses were grouped into broader categories, reducing context granularity but improving overall accuracy.CGSF: Context generalized with suggestive flow: This method provides multiple suggestive responses when exact keyword matches are not found, enhancing relevance and user satisfaction.
+CBF: Context-based flow: Keywords within user queries were used to determine the conversational context, with confidence levels adjusted as additional relevant or conflicting keywords were detected.
+CGF: Context generalized flow: Responses were grouped into broader categories, reducing context granularity but improving overall accuracy.
+CGSF: Context generalized with suggestive flow: This method provides multiple suggestive responses when exact keyword matches are not found, enhancing relevance and user satisfaction.
+The hybrid models used with contextual response mapping included.
+Model-1: This model uses a 3D convolutional neural network (3D-CNN) (Ji, Shuiwang, et al., 2013) for feature extraction and a transformer for sequence learning. It operates with higher FPS (frames per second) and focuses on capturing both temporal and spatial features.Model-2: This model is similar to Model-1 but operates with a reduced FPS, making it lighter and more suitable for resource-constrained environments. However, this reduction impacts its ability to capture fine-grained details. The equation shows the feature extraction and sequence modeling for Model-1 and Model-2 via a CNN and transformers55,56. Model-2 extracts features via a CNN at a lower FPS and models the temporal structure via a transformer encoder-decoder. Self-attention is used for sequence modeling. The feature vector is extracted from frame It via a convolutional neural network \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\Phi_{{{\text{CNN}}}} {\text{(I}}_{{\text{t}}} {)}$$\end{document}, resulting in an ft dimensional representation. This step compresses visual information while retaining salient features.
+Model-1: This model uses a 3D convolutional neural network (3D-CNN) (Ji, Shuiwang, et al., 2013) for feature extraction and a transformer for sequence learning. It operates with higher FPS (frames per second) and focuses on capturing both temporal and spatial features.
+Model-2: This model is similar to Model-1 but operates with a reduced FPS, making it lighter and more suitable for resource-constrained environments. However, this reduction impacts its ability to capture fine-grained details. The equation shows the feature extraction and sequence modeling for Model-1 and Model-2 via a CNN and transformers55,56. Model-2 extracts features via a CNN at a lower FPS and models the temporal structure via a transformer encoder-decoder. Self-attention is used for sequence modeling. The feature vector is extracted from frame It via a convolutional neural network \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\Phi_{{{\text{CNN}}}} {\text{(I}}_{{\text{t}}} {)}$$\end{document}, resulting in an ft dimensional representation. This step compresses visual information while retaining salient features.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{t} = \phi_{{{\text{CNN}}}} (I_{t} ) \in R^{{d_{f} }}$$\end{document}
+Positional encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\text{PE}}(t)$$\end{document} is added to the feature to inject temporal information into the representation. Although FPS is reduced, this step ensures that frames are temporally distinguished.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\tilde{f}_{t} = f_{t} + PE(t) \in R^{{d_{f} }}$$\end{document}
+The enriched feature vector is passed through a transformer encoder to produce a contextualized encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{{{\text{enc}}}} \left( {\tilde{f}_{t} } \right)$$\end{document} . Decoder \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{{{\text{dec}}}}$$\end{document} generates the output yi at step i on the basis of the previous output and all encoder outputs. The encoder models long-term dependencies between frames via self-attention.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Z}}_{{\mathbf{t}}} = f_{{{\text{enc}}}} + (\tilde{f}_{t} ) \in R^{{d_{z} }}$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{y}}_{{\text{i}}} = f_{{{\text{dec}}}} \left( {{\mathbf{y}}_{{{\mathbf{i}} - {\mathbf{1}}}} \left\{ {{\mathbf{z}}_{{\mathbf{1}}} {\mathbf{,}}...{\mathbf{z}}_{{\mathbf{T}}} } \right\}} \right)$$\end{document}
+Input Projections (Query, Key, Values) are as follows:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Q}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,q} ,\;\;{\mathbf{K}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,k} ,\;{\mathbf{V}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,v}$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{X}} \in {\text{R}}^{n \times d}$$\end{document}: Input sequence of n tokens, each of dimension d.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Q}}^{{\text{(h)}}} ,{\mathbf{K}}^{{\text{(h)}}} ,{\mathbf{V}}^{{\text{(h)}}} \in R^{n \times k}$$\end{document} are the resulting Query, Key and Value for head h.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$W_{h,k} ,W_{h,v} \in R^{d \times k}$$\end{document} are the learnable projection matrices for the query, key, and value, respectively, in head h. These projections enable flexible contextual weighing. Even with fewer frames, we can aggregate information from all positions meaningfully.
+The self-attention operation within the transformer block is as follows:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\alpha^{(h)} = {\text{softmax}}\left( {\frac{{{\mathbf{Q}}^{{\text{(h)}}} {\mathbf{K}}^{{\text{(h)T}}} }}{{\sqrt {d_{k} } }}} \right)$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\alpha (h) \in {\mathbf{R}}^{{{\text{nxn}}}}$$\end{document} is Attention weights and \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\sqrt {d_{k} }$$\end{document} : Scaling factor to prevent large dot products destabilizing the Softmax.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}}^{{\text{(h)}}} = \alpha^{{\text{(h)}}} {\mathbf{V}}^{{\text{(h)}}} ,\;\;{\mathbf{U}}{ = }\sum\limits_{h = 1}^{H} {{\mathbf{U}}^{{\text{(h)}}} W_{c,h} }$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}}{\text{(h)}} \in {\text{R}}^{n \times k}$$\end{document}: Weighted sum of value vectors via attention weights.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{W}}_{c,h} \in {\text{R}}^{k \times d}$$\end{document}: Projection matrix to map the output back to the original model dimension.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}} \in {\text{R}}^{n \times d}$$\end{document}: Final multihead attention output.
+The attention mechanism enables each frame to extract useful information from all other frames. The multihead self-attention mechanism helps retain the temporal coherence of the sign video even when frames are dropped or sparsely represented, ensuring that the model understands and recognizes the complete sign expressions.3.Model-3: This model uses the RGB encoder of the Conformer, which consists of an S3D CNN and a Conformer57 under the supervision of the CTC. The S3D CNN58, pretrained on the Kinetics-400 dataset59, is used for feature extraction. For enhanced temporal learning, the Conformer is pretrained with ISL keypoint data60.
+Model-3: This model uses the RGB encoder of the Conformer, which consists of an S3D CNN and a Conformer57 under the supervision of the CTC. The S3D CNN58, pretrained on the Kinetics-400 dataset59, is used for feature extraction. For enhanced temporal learning, the Conformer is pretrained with ISL keypoint data60.
+Model-3 processes video sequences via an S3D CNN and a Conformer encoder. It is trained with connectionist temporal classification loss (CTC loss—designed for tasks where alignment between sequences is needed but where alignment is difficult) to align predictions with target sequences without requiring frame-level labels. This section summarizes the mathematical pipeline for Model 3, including S3D CNN-based feature extraction, Conformer encoding, and sequence-level training using CTC loss.
+Where \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{I}}_{{\varvec{t}}} \in {\mathbb{R}}^{{\left\{ {{\mathbf{H \times W \times C}}} \right\}}}$$\end{document} is the video frame at time t, \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{f}}_{{\varvec{t}}} = \phi_{S3D} (I_{t} ) \in {\mathbb{R}}^{{d^{f} }}$$\end{document} is the S3D CNN feature extraction, and \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$p_{t} = PE(t)$$\end{document} is the temporal position encoding. \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{f}}_{{\varvec{t}}}$$\end{document} extracts spatiotemporal features from frame \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$(I_{t} )$$\end{document} via the S3D CNN, resulting in an \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$d^{f}$$\end{document} -dimensional vector. Temporal position encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$p_{t}$$\end{document} is added to the extracted features to retain the frame order.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\tilde{f}_{t} = f_{t} + p_{t} \in {\mathbb{R}}^{{d^{f} }}$$\end{document}
+Position-encoded features are passed through a Conformer to obtain context-aware encoded representations.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$z_{t} = Conformer\left( {\tilde{f}_{t} } \right) \in R^{{d^{z} }}$$\end{document}
+All the frame encodings \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$z_{t}$$\end{document} are concatenated to form a sequence level matrix Z used for downstream decoding:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$Z = \left[ {z_{1} ,z_{2} ,...z_{T} } \right] \in {\mathbb{R}}^{{TXd_{z} }}$$\end{document}
+CTC loss \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC}$$\end{document} computes the negative loglikelihood of the correct label sequence marginalizing over all possible alignments between input frames and target labels. CTC evaluates all valid alignments between the encoded input sequence and target label sequence, enabling supervision without needing exact frame-level annotation.\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC} = - \mathop \sum \limits_{y\euro A}^{{}} P\left( {y|z} \right)$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC}$$\end{document}: CTC loss supervising the alignment of model predictions with the target sequence.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$P\left( {y|z} \right)$$\end{document}: Probability of the target sequence y given the encoded features z.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$A$$\end{document}: Set of all possible alignments between input frames and target sequences.
+In addition to accuracy, the word error rate (WER) was calculated across all the scenarios, measuring substitutions, deletions, and insertions relative to the total words in the reference. This metric offers a detailed evaluation of ISL-CA’s ability to accurately recognize sign language at both the word and gloss levels, providing insights into performance across diverse signers, vocabularies, and background modeling conditions. The usability of the ISL-CA was evaluated via the System Usability Scale (SUS), a validated ten-item questionnaire assessing perceived usability61–63. The participants included 15 ISL-skilled users. The survey was offered in English and ISL. The participants independently completed ISL-CA tasks on a standard desktop setup (Windows 11, Chrome browser, 50 Mbps connection) without assistance. The survey was administered anonymously after task completion. Owing to the small sample size, no inferential statistical analysis was performed,the results are reported as the means ± standard deviations.
+The first version (V1) was optimized (V2) for deployment to support a larger user base. Improving the total response time at different phases of the ISL-CA answer-generating process is a crucial component of real-time performance. The optimizations include the video upload time, prediction time, and response video transmission time (Table 2).
+Table 2Performance optimization.Optimization parameterV1V2Enhancement descriptionData Upload TimeCompressed video (72%average size compression)Compressed video(81% average size compression)Direct GPU node uploadsminimized overhead,maximizing bandwidthusagePrediction TimeModel optimization;redundancy not optimalFurther model optimizationOptimized module loadingand parallel processingreduced latencyResponse VideoTransmission TimeCloud storage hostingAdvanced compressionAdvanced caching andCDNEnhanced caching andCDN usage minimizedlatency for faster accessto response videos
+Performance optimization.
+Compressed video (72%
+average size compression)
+Compressed video
+(81% average size compression)
+Direct GPU node uploads
+minimized overhead,
+maximizing bandwidth
+usage
+Model optimization;
+redundancy not optimal
+Optimized module loading
+and parallel processing
+reduced latency
+Response Video
+Transmission Time
+Advanced compression
+Advanced caching and
+CDN
+Enhanced caching and
+CDN usage minimized
+latency for faster access
+to response videos
+Effective management of concurrency and load balancing ensures that the system can handle a high volume of queries without compromising performance. Two approaches were examined:
+Without optimization: Queries are queued sequentially, leading to increased response times during high traffic.With backend optimization, dynamic GPU allocation and direct data upload significantly reduce response times and maintain consistent performance under peak loads.
+Without optimization: Queries are queued sequentially, leading to increased response times during high traffic.
+With backend optimization, dynamic GPU allocation and direct data upload significantly reduce response times and maintain consistent performance under peak loads.
+Ethical compliance
+The research was approved by the Institutional Ethics Committee (approval# AMRITA/SOE/AD: MN/DOA/0l/2025/001). Informed consent was obtained from all participants, including informed consent for the publication of information and images in online open-access platforms and in open-access publications. For participants below the age of 18, informed consent was secured from their parents or legal guardians. The research adhered to the ethical principles outlined in the Declaration of Helsinki, ensuring compliance with all applicable guidelines and regulations.
+
+ISL dataset curation
+The researchers compiled a comprehensive Indian Sign Language (ISL) video dataset featuring a diverse range of signs and expressions (Table 1). The dataset includes recordings from multiple signers, enabling the model to learn from the variability in signing styles. To ensure model robustness, the curated ISL dataset contains video samples taken in both controlled (studio) and natural (home) settings. Each entry in the datasets indicates the number of signers, glosses, and video counts for each environment, and they are grouped by service domain (for example, Indian Railways, ERaktKosh). The number of separate clips, each featuring a signer delivering an ISL phrase or sentence pertinent to e-governance concerns, is referred to as the video count. Every unit in the chart, such as the gloss count and video count, refers to the total number of instances for each service type. The total number of videos refers to the number of individual sign videos across alphabets, numbers, words, and sentence datasets collected from multiple signers. During the video annotation process, discrepancies arose primarily in identifying gloss boundaries, interpreting similar-looking gestures, and assigning semantic labels in cases of ambiguous hand movements or coarticulation. These discrepancies were addressed through a structured consensus-driven approach. Each annotation was initially performed independently by two annotators with ISL proficiency. In cases of mismatch, the clips were flagged for group review involving a senior annotator and cross-checked against standardized ISL gloss dictionaries. Disagreements were resolved through moderated discussions to ensure consistency with gloss conventions and temporal boundaries. This iterative process improved the interannotator agreement and ensured the reliability of the annotated dataset. While the dataset captures a broad set of frequently used ISL signs relevant to e-governance, we acknowledge the underrepresentation of region-specific or low-frequency signs. These signs pose challenges during real-time recognition because of the limited training data.
+Table 1Data Set for ISL-CA.Alphabets and NumbersAlphabetNumbersCapturingenvironmentStudio (Nos.)Home (Nos.)Studio (Nos.)Home (Nos.)Video Dataset5200520020002000Image Dataset (Cropped from Video)9100910035003500Words and SentencesEraktkoshIndian RailwaysPassenger ServicesParcel ServicesUTSRail MadadDictionary count (Nos.):163102439577Gloss count (Nos.):226118101222166No. of signers (Nos.):1315888Number of Isolated word videos (Nos.):54081530439577Videos in studio environment (Nos.)29381770129617761096Videos in a home environment (Nos.)88145310151553283365Total videos in each service (Training)(Nos.)17,1608610285471994538Total number of training videos: (Nos.)38,539From training set gloss (Nos.)590505222830In-vocabulary (Nos.)1658042135Out of vocabulary (1 word) (Nos.)1656442135Out of vocabulary (2 words) (Nos.)1506442135Out of vocabulary (No answer) (Nos.)100401050Total videos in each service (Test)(Nos.)11707533581285Total Test Set Videos (Nos.)3566
+Data Set for ISL-CA.
+The ISL Conversational Agent was designed to serve the Indian Railways and e-RaktKosh domains, necessitating a dataset that included a diverse vocabulary, simplified sentence structures, and relevant question and answer content. Indian railway data cover train schedules, ticket bookings, and real-time station status, whereas e-RaktKosh focuses on blood bank management, including donor and inventory statuses. The dataset creation followed a strict protocol involving certified ISL interpreters and DHH individuals. The background, device, format, lighting, signer’s attention, posture, and facial expressions were considered during the recording to ensure clarity of the signed language and avoid obstructions such as matching backgrounds or skin tones. The dataset videos were recorded with controlled positioning (front facing from three angles), a standardized distance (1–2 m), and uniform lighting conditions in both the studio and home environments to reduce variability and ensure consistency.
+The vocabulary that was not present in the standardized ISL dictionary by the Indian Sign Language Research and Training Centre was developed through consultations with experts. At least two expert signers reviewed each video, and discrepancies were resolved through consensus. Video annotation is a crucial component in the effective training of multimedia systems that leverage video recognition. To preserve the integrity and accuracy of the gestures and signs, at least two expert signers reviewed each video in the dataset. Any discrepancies encountered in the annotations were resolved through consensus-driven discussions, including with additional ISL experts. If consensus was not reached due to variations in signing, the ISL videos were rerecorded. Since our system is intended to work in real time, training and testing use a mix of the following three levels of background environments.
+Simple backgrounds: Controlled environments with minimal visual distractions.Moderately complex backgrounds: Environments with mild visual complexity that simulate typical real-world conditions.Highly complex backgrounds: Environments with significant visual distractions for testing the robustness of ISL-CA under challenging backgrounds.
+Simple backgrounds: Controlled environments with minimal visual distractions.
+Moderately complex backgrounds: Environments with mild visual complexity that simulate typical real-world conditions.
+Highly complex backgrounds: Environments with significant visual distractions for testing the robustness of ISL-CA under challenging backgrounds.
+Figure 5 shows an example of an ISL query for railways, and the lower image shows the system’s ability to interpret and respond to complex sign language queries in real time.
+Fig. 5(Top) ISL Query: "One ticket travel person number how many?" (Bottom) ISL Response: "General-quota- you- ticket- book- maximum- people- include- how much- 6- limit- next- T + A + T + K + A + L- quota- this- howmuch- 4- limit"z.
+(Top) ISL Query: "One ticket travel person number how many?" (Bottom) ISL Response: "General-quota- you- ticket- book- maximum- people- include- how much- 6- limit- next- T + A + T + K + A + L- quota- this- howmuch- 4- limit"z.
+
+Testing scenarios
+The testing scenarios were designed to assess the robustness and accuracy of the ISL-CA system under real-world conditions. A total of 174 test samples were selected across various scenarios, incorporating variations in signers, glosses, and background complexity. These scenarios provide insights into the system’s average performance across different levels of linguistic familiarity and environmental complexity54. Given the hybrid cloud-on-premise architecture and the real-time response goals of ISL-CA, evaluating the system’s scalability and robustness under varying concurrent load conditions is essential. Parallel load testing was intended to validate the system’s queue management strategy (section “Chat engine”) and assess potential performance bottlenecks when GPU memory saturation occurs. To assess scalability, ISL-CA underwent stress testing with 50–98 concurrent ISL query connections over a 30-min window, simulating peak usage scenarios.
+
+Model combinations: hybrid models and contextual response mapping
+Three contextual response mapping methods with three hybrid models (nine combinations) were compared. The contextual response mapping included.
+CBF: Context-based flow: Keywords within user queries were used to determine the conversational context, with confidence levels adjusted as additional relevant or conflicting keywords were detected.CGF: Context generalized flow: Responses were grouped into broader categories, reducing context granularity but improving overall accuracy.CGSF: Context generalized with suggestive flow: This method provides multiple suggestive responses when exact keyword matches are not found, enhancing relevance and user satisfaction.
+CBF: Context-based flow: Keywords within user queries were used to determine the conversational context, with confidence levels adjusted as additional relevant or conflicting keywords were detected.
+CGF: Context generalized flow: Responses were grouped into broader categories, reducing context granularity but improving overall accuracy.
+CGSF: Context generalized with suggestive flow: This method provides multiple suggestive responses when exact keyword matches are not found, enhancing relevance and user satisfaction.
+The hybrid models used with contextual response mapping included.
+Model-1: This model uses a 3D convolutional neural network (3D-CNN) (Ji, Shuiwang, et al., 2013) for feature extraction and a transformer for sequence learning. It operates with higher FPS (frames per second) and focuses on capturing both temporal and spatial features.Model-2: This model is similar to Model-1 but operates with a reduced FPS, making it lighter and more suitable for resource-constrained environments. However, this reduction impacts its ability to capture fine-grained details. The equation shows the feature extraction and sequence modeling for Model-1 and Model-2 via a CNN and transformers55,56. Model-2 extracts features via a CNN at a lower FPS and models the temporal structure via a transformer encoder-decoder. Self-attention is used for sequence modeling. The feature vector is extracted from frame It via a convolutional neural network \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\Phi_{{{\text{CNN}}}} {\text{(I}}_{{\text{t}}} {)}$$\end{document}, resulting in an ft dimensional representation. This step compresses visual information while retaining salient features.
+Model-1: This model uses a 3D convolutional neural network (3D-CNN) (Ji, Shuiwang, et al., 2013) for feature extraction and a transformer for sequence learning. It operates with higher FPS (frames per second) and focuses on capturing both temporal and spatial features.
+Model-2: This model is similar to Model-1 but operates with a reduced FPS, making it lighter and more suitable for resource-constrained environments. However, this reduction impacts its ability to capture fine-grained details. The equation shows the feature extraction and sequence modeling for Model-1 and Model-2 via a CNN and transformers55,56. Model-2 extracts features via a CNN at a lower FPS and models the temporal structure via a transformer encoder-decoder. Self-attention is used for sequence modeling. The feature vector is extracted from frame It via a convolutional neural network \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\Phi_{{{\text{CNN}}}} {\text{(I}}_{{\text{t}}} {)}$$\end{document}, resulting in an ft dimensional representation. This step compresses visual information while retaining salient features.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{t} = \phi_{{{\text{CNN}}}} (I_{t} ) \in R^{{d_{f} }}$$\end{document}
+Positional encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\text{PE}}(t)$$\end{document} is added to the feature to inject temporal information into the representation. Although FPS is reduced, this step ensures that frames are temporally distinguished.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\tilde{f}_{t} = f_{t} + PE(t) \in R^{{d_{f} }}$$\end{document}
+The enriched feature vector is passed through a transformer encoder to produce a contextualized encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{{{\text{enc}}}} \left( {\tilde{f}_{t} } \right)$$\end{document} . Decoder \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$f_{{{\text{dec}}}}$$\end{document} generates the output yi at step i on the basis of the previous output and all encoder outputs. The encoder models long-term dependencies between frames via self-attention.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Z}}_{{\mathbf{t}}} = f_{{{\text{enc}}}} + (\tilde{f}_{t} ) \in R^{{d_{z} }}$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{y}}_{{\text{i}}} = f_{{{\text{dec}}}} \left( {{\mathbf{y}}_{{{\mathbf{i}} - {\mathbf{1}}}} \left\{ {{\mathbf{z}}_{{\mathbf{1}}} {\mathbf{,}}...{\mathbf{z}}_{{\mathbf{T}}} } \right\}} \right)$$\end{document}
+Input Projections (Query, Key, Values) are as follows:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Q}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,q} ,\;\;{\mathbf{K}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,k} ,\;{\mathbf{V}}^{{\text{(h)}}} = {\mathbf{X}}W_{h,v}$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{X}} \in {\text{R}}^{n \times d}$$\end{document}: Input sequence of n tokens, each of dimension d.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{Q}}^{{\text{(h)}}} ,{\mathbf{K}}^{{\text{(h)}}} ,{\mathbf{V}}^{{\text{(h)}}} \in R^{n \times k}$$\end{document} are the resulting Query, Key and Value for head h.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$W_{h,k} ,W_{h,v} \in R^{d \times k}$$\end{document} are the learnable projection matrices for the query, key, and value, respectively, in head h. These projections enable flexible contextual weighing. Even with fewer frames, we can aggregate information from all positions meaningfully.
+The self-attention operation within the transformer block is as follows:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\alpha^{(h)} = {\text{softmax}}\left( {\frac{{{\mathbf{Q}}^{{\text{(h)}}} {\mathbf{K}}^{{\text{(h)T}}} }}{{\sqrt {d_{k} } }}} \right)$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\alpha (h) \in {\mathbf{R}}^{{{\text{nxn}}}}$$\end{document} is Attention weights and \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\sqrt {d_{k} }$$\end{document} : Scaling factor to prevent large dot products destabilizing the Softmax.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}}^{{\text{(h)}}} = \alpha^{{\text{(h)}}} {\mathbf{V}}^{{\text{(h)}}} ,\;\;{\mathbf{U}}{ = }\sum\limits_{h = 1}^{H} {{\mathbf{U}}^{{\text{(h)}}} W_{c,h} }$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}}{\text{(h)}} \in {\text{R}}^{n \times k}$$\end{document}: Weighted sum of value vectors via attention weights.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{W}}_{c,h} \in {\text{R}}^{k \times d}$$\end{document}: Projection matrix to map the output back to the original model dimension.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\mathbf{U}} \in {\text{R}}^{n \times d}$$\end{document}: Final multihead attention output.
+The attention mechanism enables each frame to extract useful information from all other frames. The multihead self-attention mechanism helps retain the temporal coherence of the sign video even when frames are dropped or sparsely represented, ensuring that the model understands and recognizes the complete sign expressions.3.Model-3: This model uses the RGB encoder of the Conformer, which consists of an S3D CNN and a Conformer57 under the supervision of the CTC. The S3D CNN58, pretrained on the Kinetics-400 dataset59, is used for feature extraction. For enhanced temporal learning, the Conformer is pretrained with ISL keypoint data60.
+Model-3: This model uses the RGB encoder of the Conformer, which consists of an S3D CNN and a Conformer57 under the supervision of the CTC. The S3D CNN58, pretrained on the Kinetics-400 dataset59, is used for feature extraction. For enhanced temporal learning, the Conformer is pretrained with ISL keypoint data60.
+Model-3 processes video sequences via an S3D CNN and a Conformer encoder. It is trained with connectionist temporal classification loss (CTC loss—designed for tasks where alignment between sequences is needed but where alignment is difficult) to align predictions with target sequences without requiring frame-level labels. This section summarizes the mathematical pipeline for Model 3, including S3D CNN-based feature extraction, Conformer encoding, and sequence-level training using CTC loss.
+Where \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{I}}_{{\varvec{t}}} \in {\mathbb{R}}^{{\left\{ {{\mathbf{H \times W \times C}}} \right\}}}$$\end{document} is the video frame at time t, \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{f}}_{{\varvec{t}}} = \phi_{S3D} (I_{t} ) \in {\mathbb{R}}^{{d^{f} }}$$\end{document} is the S3D CNN feature extraction, and \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$p_{t} = PE(t)$$\end{document} is the temporal position encoding. \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\varvec{f}}_{{\varvec{t}}}$$\end{document} extracts spatiotemporal features from frame \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$(I_{t} )$$\end{document} via the S3D CNN, resulting in an \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$d^{f}$$\end{document} -dimensional vector. Temporal position encoding \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$p_{t}$$\end{document} is added to the extracted features to retain the frame order.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\tilde{f}_{t} = f_{t} + p_{t} \in {\mathbb{R}}^{{d^{f} }}$$\end{document}
+Position-encoded features are passed through a Conformer to obtain context-aware encoded representations.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$z_{t} = Conformer\left( {\tilde{f}_{t} } \right) \in R^{{d^{z} }}$$\end{document}
+All the frame encodings \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$z_{t}$$\end{document} are concatenated to form a sequence level matrix Z used for downstream decoding:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$Z = \left[ {z_{1} ,z_{2} ,...z_{T} } \right] \in {\mathbb{R}}^{{TXd_{z} }}$$\end{document}
+CTC loss \documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC}$$\end{document} computes the negative loglikelihood of the correct label sequence marginalizing over all possible alignments between input frames and target labels. CTC evaluates all valid alignments between the encoded input sequence and target label sequence, enabling supervision without needing exact frame-level annotation.\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC} = - \mathop \sum \limits_{y\euro A}^{{}} P\left( {y|z} \right)$$\end{document}
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$L_{CTC}$$\end{document}: CTC loss supervising the alignment of model predictions with the target sequence.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$P\left( {y|z} \right)$$\end{document}: Probability of the target sequence y given the encoded features z.
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$A$$\end{document}: Set of all possible alignments between input frames and target sequences.
+
+Evaluation metrics and usability study design
+In addition to accuracy, the word error rate (WER) was calculated across all the scenarios, measuring substitutions, deletions, and insertions relative to the total words in the reference. This metric offers a detailed evaluation of ISL-CA’s ability to accurately recognize sign language at both the word and gloss levels, providing insights into performance across diverse signers, vocabularies, and background modeling conditions. The usability of the ISL-CA was evaluated via the System Usability Scale (SUS), a validated ten-item questionnaire assessing perceived usability61–63. The participants included 15 ISL-skilled users. The survey was offered in English and ISL. The participants independently completed ISL-CA tasks on a standard desktop setup (Windows 11, Chrome browser, 50 Mbps connection) without assistance. The survey was administered anonymously after task completion. Owing to the small sample size, no inferential statistical analysis was performed,the results are reported as the means ± standard deviations.
+
+Optimization measures
+The first version (V1) was optimized (V2) for deployment to support a larger user base. Improving the total response time at different phases of the ISL-CA answer-generating process is a crucial component of real-time performance. The optimizations include the video upload time, prediction time, and response video transmission time (Table 2).
+Table 2Performance optimization.Optimization parameterV1V2Enhancement descriptionData Upload TimeCompressed video (72%average size compression)Compressed video(81% average size compression)Direct GPU node uploadsminimized overhead,maximizing bandwidthusagePrediction TimeModel optimization;redundancy not optimalFurther model optimizationOptimized module loadingand parallel processingreduced latencyResponse VideoTransmission TimeCloud storage hostingAdvanced compressionAdvanced caching andCDNEnhanced caching andCDN usage minimizedlatency for faster accessto response videos
+Performance optimization.
+Compressed video (72%
+average size compression)
+Compressed video
+(81% average size compression)
+Direct GPU node uploads
+minimized overhead,
+maximizing bandwidth
+usage
+Model optimization;
+redundancy not optimal
+Optimized module loading
+and parallel processing
+reduced latency
+Response Video
+Transmission Time
+Advanced compression
+Advanced caching and
+CDN
+Enhanced caching and
+CDN usage minimized
+latency for faster access
+to response videos
+Effective management of concurrency and load balancing ensures that the system can handle a high volume of queries without compromising performance. Two approaches were examined:
+Without optimization: Queries are queued sequentially, leading to increased response times during high traffic.With backend optimization, dynamic GPU allocation and direct data upload significantly reduce response times and maintain consistent performance under peak loads.
+Without optimization: Queries are queued sequentially, leading to increased response times during high traffic.
+With backend optimization, dynamic GPU allocation and direct data upload significantly reduce response times and maintain consistent performance under peak loads.
+Ethical compliance
+The research was approved by the Institutional Ethics Committee (approval# AMRITA/SOE/AD: MN/DOA/0l/2025/001). Informed consent was obtained from all participants, including informed consent for the publication of information and images in online open-access platforms and in open-access publications. For participants below the age of 18, informed consent was secured from their parents or legal guardians. The research adhered to the ethical principles outlined in the Declaration of Helsinki, ensuring compliance with all applicable guidelines and regulations.
+
+Results
+The ISL-CA system achieved a recognition accuracy of 90.2% on the curated Indian Sign Language (ISL) dataset covering e-governance queries. This performance reflects the system’s ability to generalize across diverse signers and backgrounds while maintaining domain-specific alignment in service-based interactions. Table 3 summarizes the domain-specific context-aware accuracy advantages of ISL-CA relative to recent state-of-the-art models. These works were selected on the basis of their relevance to continuous SLR and sequence modeling via deep learning architectures.
+Table 3Comparative accuracy of ISL-CA against related SLR models.Method/StudyDataset usedRecognition accuracy (%)NotesJi et al.64—3D CNNRWTH-PHOENIX-Weather82.1Early deep learning SLR60—Transformer SLRRWTH-PHOENIX-Weather-2014 T87.5Transformer baselineISL-CAISL Dataset (E-governance)90.2Context-aware optimization
+Comparative accuracy of ISL-CA against related SLR models.
+While direct comparisons are limited due to differences in language, vocabulary size, and task domain, the ISL-CA demonstrates competitive performance. Notably, our dataset involves real-world query inputs from public service applications, making the achieved accuracy particularly meaningful for deployment in assistive technologies.
+This research evaluated three methodologies for contextual response mapping: context-based response mapping, context-generalized response mapping for categories, and context-generalized response mapping with suggestive chat flow (Fig. 6).
+Fig. 6Overview of response flow mapping techniques.
+Overview of response flow mapping techniques.
+A comparison of the three response flow mapping methods clearly reveals how FAQs are handled and how user interactions are optimized. Initially, in context-based response flow mapping, we started with many FAQs where each FAQ was mapped to very specific keywords. However, a major issue with this approach is that when some keywords go undetected due to limitations in model recognition, users never receive the relevant information, resulting in missed responses. To address this, we introduced context-generalized response flow mapping. In this method, we combine related queries and answers to reduce the overall FAQ count, which reduces the reliance on specific keywords. However, this generalization led to increased ambiguity in the responses, requiring users to navigate through more steps to reach the specific service they needed. Finally, in Context-Generalized with Suggestive Response Flow Mapping, we added a layer of suggestions with ISL inserts, which enabled users to navigate from a generalized response toward a more precise response with minimal interactions. This approach not only reduces the FAQ count and reliance on keywords but also improves the user experience by minimizing the steps required to reach the desired response.
+The 174 test samples were selected from a held-out subset of our curated ISL dataset, comprising gloss-level queries across 8 e-governance services. Selection was stratified to ensure balanced representation across signer types (known vs. unknown), vocabulary coverage (in-vocabulary vs. out-of-vocabulary), and environmental conditions (lighting and background variations). This set was designed to reflect real-world diversity in user demographics and signing styles, offering a robust benchmark for evaluating system generalizability. Furthermore, all samples were prescreened for annotation quality and alignment with service-intent mappings used in the chatbot backend. The radar plot visualizes the differences between these three methods on the basis of four key factors (Fig. 7): the number of FAQs, specificity of keywords, ambiguity in answers, and steps required to reach a specific answer.
+Number of FAQs: The context-based method handles the largest number of FAQs since each query is treated separately. Context generalization reduces the number of FAQs by merging related queries, and context generalization with the suggestive approach reduces the FAQ count further by offering suggestions to guide users from a generalized to a more specific answer.Keywords Specificity: In the context-based method, high keyword specificity is needed to trigger accurate responses. As we move to Context-Generalized, the need for specific keywords decreases, but this comes at the cost of more ambiguous answers. Context-Generalized with Suggestive Flow minimizes the reliance on exact keywords while still helping users navigate toward the correct answers via suggestions.Ambiguity in Answers: The context-based method has the least ambiguity, but this depends on detecting the correct keywords. With context generalization, ambiguity increases because of generalized answers. However, context generalized with suggestive flow reduces ambiguity by allowing users to refine their responses with fewer interactions.Steps to Reach a Specific Answer: In the context-based method, fewer steps are needed to reach an answer when the correct keywords are detected. In Context-Generalized, more steps are required to navigate through generalized responses. Finally, in Context-Generalized with Suggestive Flow, the number of steps is minimized by providing suggestions that guide users efficiently toward specific answers.
+Number of FAQs: The context-based method handles the largest number of FAQs since each query is treated separately. Context generalization reduces the number of FAQs by merging related queries, and context generalization with the suggestive approach reduces the FAQ count further by offering suggestions to guide users from a generalized to a more specific answer.
+Keywords Specificity: In the context-based method, high keyword specificity is needed to trigger accurate responses. As we move to Context-Generalized, the need for specific keywords decreases, but this comes at the cost of more ambiguous answers. Context-Generalized with Suggestive Flow minimizes the reliance on exact keywords while still helping users navigate toward the correct answers via suggestions.
+Ambiguity in Answers: The context-based method has the least ambiguity, but this depends on detecting the correct keywords. With context generalization, ambiguity increases because of generalized answers. However, context generalized with suggestive flow reduces ambiguity by allowing users to refine their responses with fewer interactions.
+Steps to Reach a Specific Answer: In the context-based method, fewer steps are needed to reach an answer when the correct keywords are detected. In Context-Generalized, more steps are required to navigate through generalized responses. Finally, in Context-Generalized with Suggestive Flow, the number of steps is minimized by providing suggestions that guide users efficiently toward specific answers.
+Fig. 7Comparison of Contextual response mapping methods.
+Comparison of Contextual response mapping methods.
+Keywords-context-based response mapping provides precise, context-specific responses but is highly dependent on accurate keyword identification, which could lead to context misinterpretation in some cases. The context-generalized response mapping for categories improved accuracy by simplifying the context but often lacked the specificity that users preferred. Context-generalized response mapping with suggestive chat flow achieved the highest accuracy (minimum 95%) and user satisfaction by offering multiple suggestive responses, even when keyword identification was incomplete.
+The vocabulary used across different services has significant variations in the number of terms utilized. Services with more extensive vocabularies pose greater challenges in keyword-based mapping because of the higher probability of term overlaps. An additional challenge is extensive overlaps among keywords used in the primary service categories. Keywords such as ‘ticket’, ‘track’, ‘reservation’, and ‘schedule’ appear in multiple services. These common keywords contribute to the complexity of accurately identifying the appropriate category or providing precise answers. We evaluated the performance across four use case variations on the basis of vocabulary and signer familiarity:
+In Vocabulary—Known Signer: All the query words were in the chatbot’s vocabulary, and the signer participated in training. This scenario tested performance under ideal conditions, with the system achieving high accuracy due to familiar vocabulary and signing styles.Out of vocabulary—Known signer: Queries included one or more words not in the training vocabulary but were presented by a known signer. The system relies on contextual cues from trained words to infer responses, with some difficulty in handling untrained words.In Vocabulary – Unknown Signer: Queries contain trained vocabulary but are presented by an unknown signer. This tested generalizability, with performance impacted by unfamiliar signing styles but supported by vocabulary familiarity.Out of Vocabulary – Unknown Signer: Queries included untrained words presented by unknown signers, representing the most challenging scenario. In some cases, performance declines, highlighting limitations in vocabulary and signer diversity.
+In Vocabulary—Known Signer: All the query words were in the chatbot’s vocabulary, and the signer participated in training. This scenario tested performance under ideal conditions, with the system achieving high accuracy due to familiar vocabulary and signing styles.
+Out of vocabulary—Known signer: Queries included one or more words not in the training vocabulary but were presented by a known signer. The system relies on contextual cues from trained words to infer responses, with some difficulty in handling untrained words.
+In Vocabulary – Unknown Signer: Queries contain trained vocabulary but are presented by an unknown signer. This tested generalizability, with performance impacted by unfamiliar signing styles but supported by vocabulary familiarity.
+Out of Vocabulary – Unknown Signer: Queries included untrained words presented by unknown signers, representing the most challenging scenario. In some cases, performance declines, highlighting limitations in vocabulary and signer diversity.
+Accuracy: The models are evaluated under three distinct response flow mapping techniques: context-based, context-generalized, and context-generalized with suggestions. A detailed comparison of the performance of three different models with three response flow mapping techniques and use cases was performed, with accuracy values as the primary performance metric (Fig. 8). The context generalized with the suggestive flow (CGSF) mapping approach produced the best results in terms of accuracy.
+Fig. 8Accuracy heatmap across all response flows and use cases.
+Accuracy heatmap across all response flows and use cases.
+Word error rate: The word error rate (WER) results provide a comprehensive assessment of the chatbot’s performance across different models and response flow mapping techniques, which are evaluated under four distinct use cases. Three response flow mapping techniques were employed: context-based flow mapping, context-generalized flow mapping, and context-generalized flow mapping with suggestive flow mapping. Model 3 showed the lowest WER in all the cases, whereas Context-Generalized with Suggestive Flow Mapping presented the lowest WER for all three models (Fig. 9).
+Fig. 9WER improvement with context information and with response flow methods.
+WER improvement with context information and with response flow methods.
+Across all the models, each of these methods significantly improved WER by enabling better interpretation of user queries, particularly in cases involving unknown signers and out-of-vocabulary words. The most notable improvement was observed with context-generally implemented with suggestive flow mapping, which reduced WER across all the models because of its ability to provide users with suggestions, allowing them to refine their input and guide the chatbot toward more accurate responses.
+Usability: During workshops, participants (including DHH students and faculty) provided feedback on the system’s usability, accuracy, and overall experience. The ISL-CA was well received, with participants noting its effectiveness in accessing e-governance services and expressing a preference for portrait video capture. The survey data indicated good overall satisfaction with the system’s navigation and accuracy of sign language recognition. The analysis commenced with descriptive statistics for a dataset containing 15 users’ responses to 10 questions. The mean SUS score of the ISL-CA was 82.5 (SD = 5.2), indicating high perceived usability according to standard benchmarks. While these preliminary results are encouraging, we note the limited generalizability due to the small sample size. The data suggest a positive correlation between the system’s efficiency and frequency of usage and between its ease of use and user confidence. However, it also indicates that users who found the system complex experienced a longer learning curve. To address this, ISL-CA has been updated with additional tutorials and documentation to flatten the learning curve and make the system more user friendly.
+To assess the system’s scalability and real-time responsiveness, the ISL-CA was evaluated across varying concurrent user loads via standardized performance benchmarks. Below is a comprehensive breakdown:
+Hardware/software environment for reproducibility
+GPU: NVIDIA A6000 (48 GB VRAM), with 42 GB available for ISL-CA inferenceCPU: AMD EPYC 7742 64-Core ProcessorRAM: 256 GB DDR4Storage: NVMe SSD (2 TB)OS: Ubuntu 22.04 LTSISL-CA Backend Framework: Python 3.10, FastAPI, TensorFlow 2.13, Mediapipe, Docker (for containerized GPU jobs)Web Frontend: Firebase hosting, JS frontend with TensorFlow.js for local preprocessingLoad Balancer: NGINX reverse proxy with fallback routing to a secondary GPU
+GPU: NVIDIA A6000 (48 GB VRAM), with 42 GB available for ISL-CA inference
+CPU: AMD EPYC 7742 64-Core Processor
+RAM: 256 GB DDR4
+Storage: NVMe SSD (2 TB)
+OS: Ubuntu 22.04 LTS
+ISL-CA Backend Framework: Python 3.10, FastAPI, TensorFlow 2.13, Mediapipe, Docker (for containerized GPU jobs)
+Web Frontend: Firebase hosting, JS frontend with TensorFlow.js for local preprocessing
+Load Balancer: NGINX reverse proxy with fallback routing to a secondary GPU
+Tables 4 provides component-level response time.
+Table 4Response time breakdown (average).ComponentTime (ms)Video Upload (Client to GPU Node)530Preprocessing280Model Inference (Gloss Generation)2,960Contextual Response Mapping650Video Response Retrieval & Delivery1,020Total Average Response Time6530 ms (6.53 s)
+Response time breakdown (average).
+Response time breakdown (average)
+Figure 10 shows the percentile to response. Full percentile statistics are provided in Appendix A (Table 5), confirming that 95% of requests complete within 9 s under the test regime. Table 6 has the queries-per-minute throughput at varying concurrent loads.
+Fig. 10Response time and throughput.
+Response time and throughput.
+Figure 11a presents the correlation of the parameter response time, GPU memory usage, and maximum number of concurrent users measured on the NVIDIA A6000 GPU. The analysis is conducted under a dynamic concurrent query pattern, where the number of queries increases incrementally from zero to the maximum capacity and subsequently decreases in reverse order. The NVIDIA A6000 GPU has a total memory capacity of 48 GB. SixGB is already consumed by other programs, leaving 42 GB available. To handle complex queries, 10 GB was reserved as a buffer, allowing the system to process up to 8 concurrent queries simultaneously. Each additional session resulted in an incremental memory consumption of 4 GB. When the number of concurrent queries exceeded eight, the response time increased because of the queuing of queries, which were subsequently processed sequentially. This queuing effect persisted for several seconds even after the peak load was withdrawn, leading to temporary fluctuations in response time, as depicted in the figure.
+Fig. 11(a) Correlation of the response time, GPU memory usage and maximum number of concurrent users on the benchmark GPU. (b) Stable response time with GPU load balancing. (c) Response time and concurrency optimizations.
+(a) Correlation of the response time, GPU memory usage and maximum number of concurrent users on the benchmark GPU. (b) Stable response time with GPU load balancing. (c) Response time and concurrency optimizations.
+Figure 11b illustrates the incorporation of a second GPU as a load balancing setup to manage the increased load when the number of concurrent queries exceeds 8. When the number of concurrent queries exceeds 8, the additional GPU is activated to distribute the processing, thereby maintaining a controlled response time. The additional GPU distributed the workload evenly, maintaining a stable mean response time of approximately 8 s, even during peak loads.
+When the number of concurrent queries surpasses the processing capacity of a single GPU, the system automatically engages a second GPU to distribute the computational load. In this load-balancing configuration, the average response time remains within acceptable limits even under peak concurrent load conditions that exceed the expected capacity. However, this configuration entails significant costs and poses challenges in terms of maintenance, particularly when addressing marginally higher anticipated average peak loads that require the deployment of a second GPU.
+Therefore, backend optimization reduced the GPU memory consumption and substantially improved the response time performance (Fig. 11c). GPU memory usage per additional session was reduced from 4 GB to 2.5 GB, representing a significant improvement in memory efficiency. Owing to this, the system was able to handle higher workloads without overloading the GPU, maintaining stable response times and improving scalability. These improvements significantly reduced the mean response time to 6.53 s, minimized memory spikes, and enhanced session management. As a result, the system did not need to use the second GPU, even under workloads of twice the peak traffic. In the broader context of real-time sign language recognition systems, response times ranging between 5 and 10 s are generally considered acceptable for interactive applications, particularly when complex video inputs and deep learning inference are involved. Systems such as those described in recent CSLR works using transformer and 3D-CNN models typically report similar or higher latencies owing to frame-by-frame processing and gloss alignment overhead. Given that ISL-CA achieves a mean response time of 6.53 s, even under a concurrent user load, the system operates well within real-time thresholds reported in the current SLR literature. Furthermore, its ability to handle up to 2 × the expected peak load without requiring secondary GPU activation illustrates a strong balance between responsiveness and cost efficiency, supporting deployment in scalable public service environments.
+The primary bottleneck identified was GPU memory saturation beyond eight concurrent queries, leading to temporary queuing delays, which were mitigated through load balancing and backend memory optimizations.
+We acknowledge that real-time ISL recognition via deep learning models can be computationally intensive. To mitigate performance issues in resource-constrained environments (e.g., mobile devices or edge devices), we optimize model inference by pruning redundant layers, using quantized model variants, and leveraging GPU acceleration when available. Preliminary load testing (section “Evaluation results”) also helped identify memory saturation thresholds, leading to the implementation of dynamic batching and queue management strategies to prevent system crashes or lags during high-demand periods.
+Memory Usage: Optimizations reduce the amount of GPU memory per session from 4 GB to 2.5 GB.Load Spike Handling: The system retained stability and responsiveness with up to 2 × expected peak load without invoking the second GPU due to memory optimization.Session Management: Queuing is FIFO with intelligent timeout handling and retry logic.
+Memory Usage: Optimizations reduce the amount of GPU memory per session from 4 GB to 2.5 GB.
+Load Spike Handling: The system retained stability and responsiveness with up to 2 × expected peak load without invoking the second GPU due to memory optimization.
+Session Management: Queuing is FIFO with intelligent timeout handling and retry logic.
+Scalability strategy
+The ISL-CA is designed as a modular, containerized system that supports scalability at multiple levels:
+Scalability aspectApproachUser LoadDynamic queue + Redis + load-balanced GPU backendsService DomainsJSON-based chat flow trees for plug-and-play service addition with answer video additionModel AdaptabilityContextual mapping (relationships based) + hybrid architecture supportInfrastructureCloud + On-prem hybrid with CDN, containerized with DockerGeographic ReachMobile/web-optimized frontend with Firebase CDN
+As usage increases, additional GPU nodes or cloud GPU instances can be seamlessly integrated through a Kubernetes-based load-balancing layer, ensuring high availability and fault tolerance.
+
+Recognition accuracy of continues sign language recognition
+The ISL-CA system achieved a recognition accuracy of 90.2% on the curated Indian Sign Language (ISL) dataset covering e-governance queries. This performance reflects the system’s ability to generalize across diverse signers and backgrounds while maintaining domain-specific alignment in service-based interactions. Table 3 summarizes the domain-specific context-aware accuracy advantages of ISL-CA relative to recent state-of-the-art models. These works were selected on the basis of their relevance to continuous SLR and sequence modeling via deep learning architectures.
+Table 3Comparative accuracy of ISL-CA against related SLR models.Method/StudyDataset usedRecognition accuracy (%)NotesJi et al.64—3D CNNRWTH-PHOENIX-Weather82.1Early deep learning SLR60—Transformer SLRRWTH-PHOENIX-Weather-2014 T87.5Transformer baselineISL-CAISL Dataset (E-governance)90.2Context-aware optimization
+Comparative accuracy of ISL-CA against related SLR models.
+While direct comparisons are limited due to differences in language, vocabulary size, and task domain, the ISL-CA demonstrates competitive performance. Notably, our dataset involves real-world query inputs from public service applications, making the achieved accuracy particularly meaningful for deployment in assistive technologies.
+
+Response flow mapping techniques
+This research evaluated three methodologies for contextual response mapping: context-based response mapping, context-generalized response mapping for categories, and context-generalized response mapping with suggestive chat flow (Fig. 6).
+Fig. 6Overview of response flow mapping techniques.
+Overview of response flow mapping techniques.
+A comparison of the three response flow mapping methods clearly reveals how FAQs are handled and how user interactions are optimized. Initially, in context-based response flow mapping, we started with many FAQs where each FAQ was mapped to very specific keywords. However, a major issue with this approach is that when some keywords go undetected due to limitations in model recognition, users never receive the relevant information, resulting in missed responses. To address this, we introduced context-generalized response flow mapping. In this method, we combine related queries and answers to reduce the overall FAQ count, which reduces the reliance on specific keywords. However, this generalization led to increased ambiguity in the responses, requiring users to navigate through more steps to reach the specific service they needed. Finally, in Context-Generalized with Suggestive Response Flow Mapping, we added a layer of suggestions with ISL inserts, which enabled users to navigate from a generalized response toward a more precise response with minimal interactions. This approach not only reduces the FAQ count and reliance on keywords but also improves the user experience by minimizing the steps required to reach the desired response.
+The 174 test samples were selected from a held-out subset of our curated ISL dataset, comprising gloss-level queries across 8 e-governance services. Selection was stratified to ensure balanced representation across signer types (known vs. unknown), vocabulary coverage (in-vocabulary vs. out-of-vocabulary), and environmental conditions (lighting and background variations). This set was designed to reflect real-world diversity in user demographics and signing styles, offering a robust benchmark for evaluating system generalizability. Furthermore, all samples were prescreened for annotation quality and alignment with service-intent mappings used in the chatbot backend. The radar plot visualizes the differences between these three methods on the basis of four key factors (Fig. 7): the number of FAQs, specificity of keywords, ambiguity in answers, and steps required to reach a specific answer.
+Number of FAQs: The context-based method handles the largest number of FAQs since each query is treated separately. Context generalization reduces the number of FAQs by merging related queries, and context generalization with the suggestive approach reduces the FAQ count further by offering suggestions to guide users from a generalized to a more specific answer.Keywords Specificity: In the context-based method, high keyword specificity is needed to trigger accurate responses. As we move to Context-Generalized, the need for specific keywords decreases, but this comes at the cost of more ambiguous answers. Context-Generalized with Suggestive Flow minimizes the reliance on exact keywords while still helping users navigate toward the correct answers via suggestions.Ambiguity in Answers: The context-based method has the least ambiguity, but this depends on detecting the correct keywords. With context generalization, ambiguity increases because of generalized answers. However, context generalized with suggestive flow reduces ambiguity by allowing users to refine their responses with fewer interactions.Steps to Reach a Specific Answer: In the context-based method, fewer steps are needed to reach an answer when the correct keywords are detected. In Context-Generalized, more steps are required to navigate through generalized responses. Finally, in Context-Generalized with Suggestive Flow, the number of steps is minimized by providing suggestions that guide users efficiently toward specific answers.
+Number of FAQs: The context-based method handles the largest number of FAQs since each query is treated separately. Context generalization reduces the number of FAQs by merging related queries, and context generalization with the suggestive approach reduces the FAQ count further by offering suggestions to guide users from a generalized to a more specific answer.
+Keywords Specificity: In the context-based method, high keyword specificity is needed to trigger accurate responses. As we move to Context-Generalized, the need for specific keywords decreases, but this comes at the cost of more ambiguous answers. Context-Generalized with Suggestive Flow minimizes the reliance on exact keywords while still helping users navigate toward the correct answers via suggestions.
+Ambiguity in Answers: The context-based method has the least ambiguity, but this depends on detecting the correct keywords. With context generalization, ambiguity increases because of generalized answers. However, context generalized with suggestive flow reduces ambiguity by allowing users to refine their responses with fewer interactions.
+Steps to Reach a Specific Answer: In the context-based method, fewer steps are needed to reach an answer when the correct keywords are detected. In Context-Generalized, more steps are required to navigate through generalized responses. Finally, in Context-Generalized with Suggestive Flow, the number of steps is minimized by providing suggestions that guide users efficiently toward specific answers.
+Fig. 7Comparison of Contextual response mapping methods.
+Comparison of Contextual response mapping methods.
+Keywords-context-based response mapping provides precise, context-specific responses but is highly dependent on accurate keyword identification, which could lead to context misinterpretation in some cases. The context-generalized response mapping for categories improved accuracy by simplifying the context but often lacked the specificity that users preferred. Context-generalized response mapping with suggestive chat flow achieved the highest accuracy (minimum 95%) and user satisfaction by offering multiple suggestive responses, even when keyword identification was incomplete.
+The vocabulary used across different services has significant variations in the number of terms utilized. Services with more extensive vocabularies pose greater challenges in keyword-based mapping because of the higher probability of term overlaps. An additional challenge is extensive overlaps among keywords used in the primary service categories. Keywords such as ‘ticket’, ‘track’, ‘reservation’, and ‘schedule’ appear in multiple services. These common keywords contribute to the complexity of accurately identifying the appropriate category or providing precise answers. We evaluated the performance across four use case variations on the basis of vocabulary and signer familiarity:
+In Vocabulary—Known Signer: All the query words were in the chatbot’s vocabulary, and the signer participated in training. This scenario tested performance under ideal conditions, with the system achieving high accuracy due to familiar vocabulary and signing styles.Out of vocabulary—Known signer: Queries included one or more words not in the training vocabulary but were presented by a known signer. The system relies on contextual cues from trained words to infer responses, with some difficulty in handling untrained words.In Vocabulary – Unknown Signer: Queries contain trained vocabulary but are presented by an unknown signer. This tested generalizability, with performance impacted by unfamiliar signing styles but supported by vocabulary familiarity.Out of Vocabulary – Unknown Signer: Queries included untrained words presented by unknown signers, representing the most challenging scenario. In some cases, performance declines, highlighting limitations in vocabulary and signer diversity.
+In Vocabulary—Known Signer: All the query words were in the chatbot’s vocabulary, and the signer participated in training. This scenario tested performance under ideal conditions, with the system achieving high accuracy due to familiar vocabulary and signing styles.
+Out of vocabulary—Known signer: Queries included one or more words not in the training vocabulary but were presented by a known signer. The system relies on contextual cues from trained words to infer responses, with some difficulty in handling untrained words.
+In Vocabulary – Unknown Signer: Queries contain trained vocabulary but are presented by an unknown signer. This tested generalizability, with performance impacted by unfamiliar signing styles but supported by vocabulary familiarity.
+Out of Vocabulary – Unknown Signer: Queries included untrained words presented by unknown signers, representing the most challenging scenario. In some cases, performance declines, highlighting limitations in vocabulary and signer diversity.
+
+Evaluation results
+Accuracy: The models are evaluated under three distinct response flow mapping techniques: context-based, context-generalized, and context-generalized with suggestions. A detailed comparison of the performance of three different models with three response flow mapping techniques and use cases was performed, with accuracy values as the primary performance metric (Fig. 8). The context generalized with the suggestive flow (CGSF) mapping approach produced the best results in terms of accuracy.
+Fig. 8Accuracy heatmap across all response flows and use cases.
+Accuracy heatmap across all response flows and use cases.
+Word error rate: The word error rate (WER) results provide a comprehensive assessment of the chatbot’s performance across different models and response flow mapping techniques, which are evaluated under four distinct use cases. Three response flow mapping techniques were employed: context-based flow mapping, context-generalized flow mapping, and context-generalized flow mapping with suggestive flow mapping. Model 3 showed the lowest WER in all the cases, whereas Context-Generalized with Suggestive Flow Mapping presented the lowest WER for all three models (Fig. 9).
+Fig. 9WER improvement with context information and with response flow methods.
+WER improvement with context information and with response flow methods.
+Across all the models, each of these methods significantly improved WER by enabling better interpretation of user queries, particularly in cases involving unknown signers and out-of-vocabulary words. The most notable improvement was observed with context-generally implemented with suggestive flow mapping, which reduced WER across all the models because of its ability to provide users with suggestions, allowing them to refine their input and guide the chatbot toward more accurate responses.
+Usability: During workshops, participants (including DHH students and faculty) provided feedback on the system’s usability, accuracy, and overall experience. The ISL-CA was well received, with participants noting its effectiveness in accessing e-governance services and expressing a preference for portrait video capture. The survey data indicated good overall satisfaction with the system’s navigation and accuracy of sign language recognition. The analysis commenced with descriptive statistics for a dataset containing 15 users’ responses to 10 questions. The mean SUS score of the ISL-CA was 82.5 (SD = 5.2), indicating high perceived usability according to standard benchmarks. While these preliminary results are encouraging, we note the limited generalizability due to the small sample size. The data suggest a positive correlation between the system’s efficiency and frequency of usage and between its ease of use and user confidence. However, it also indicates that users who found the system complex experienced a longer learning curve. To address this, ISL-CA has been updated with additional tutorials and documentation to flatten the learning curve and make the system more user friendly.
+
+Response time based on concurrent queries
+To assess the system’s scalability and real-time responsiveness, the ISL-CA was evaluated across varying concurrent user loads via standardized performance benchmarks. Below is a comprehensive breakdown:
+Hardware/software environment for reproducibility
+GPU: NVIDIA A6000 (48 GB VRAM), with 42 GB available for ISL-CA inferenceCPU: AMD EPYC 7742 64-Core ProcessorRAM: 256 GB DDR4Storage: NVMe SSD (2 TB)OS: Ubuntu 22.04 LTSISL-CA Backend Framework: Python 3.10, FastAPI, TensorFlow 2.13, Mediapipe, Docker (for containerized GPU jobs)Web Frontend: Firebase hosting, JS frontend with TensorFlow.js for local preprocessingLoad Balancer: NGINX reverse proxy with fallback routing to a secondary GPU
+GPU: NVIDIA A6000 (48 GB VRAM), with 42 GB available for ISL-CA inference
+CPU: AMD EPYC 7742 64-Core Processor
+RAM: 256 GB DDR4
+Storage: NVMe SSD (2 TB)
+OS: Ubuntu 22.04 LTS
+ISL-CA Backend Framework: Python 3.10, FastAPI, TensorFlow 2.13, Mediapipe, Docker (for containerized GPU jobs)
+Web Frontend: Firebase hosting, JS frontend with TensorFlow.js for local preprocessing
+Load Balancer: NGINX reverse proxy with fallback routing to a secondary GPU
+Tables 4 provides component-level response time.
+Table 4Response time breakdown (average).ComponentTime (ms)Video Upload (Client to GPU Node)530Preprocessing280Model Inference (Gloss Generation)2,960Contextual Response Mapping650Video Response Retrieval & Delivery1,020Total Average Response Time6530 ms (6.53 s)
+Response time breakdown (average).
+Response time breakdown (average)
+Figure 10 shows the percentile to response. Full percentile statistics are provided in Appendix A (Table 5), confirming that 95% of requests complete within 9 s under the test regime. Table 6 has the queries-per-minute throughput at varying concurrent loads.
+Fig. 10Response time and throughput.
+Response time and throughput.
+Figure 11a presents the correlation of the parameter response time, GPU memory usage, and maximum number of concurrent users measured on the NVIDIA A6000 GPU. The analysis is conducted under a dynamic concurrent query pattern, where the number of queries increases incrementally from zero to the maximum capacity and subsequently decreases in reverse order. The NVIDIA A6000 GPU has a total memory capacity of 48 GB. SixGB is already consumed by other programs, leaving 42 GB available. To handle complex queries, 10 GB was reserved as a buffer, allowing the system to process up to 8 concurrent queries simultaneously. Each additional session resulted in an incremental memory consumption of 4 GB. When the number of concurrent queries exceeded eight, the response time increased because of the queuing of queries, which were subsequently processed sequentially. This queuing effect persisted for several seconds even after the peak load was withdrawn, leading to temporary fluctuations in response time, as depicted in the figure.
+Fig. 11(a) Correlation of the response time, GPU memory usage and maximum number of concurrent users on the benchmark GPU. (b) Stable response time with GPU load balancing. (c) Response time and concurrency optimizations.
+(a) Correlation of the response time, GPU memory usage and maximum number of concurrent users on the benchmark GPU. (b) Stable response time with GPU load balancing. (c) Response time and concurrency optimizations.
+Figure 11b illustrates the incorporation of a second GPU as a load balancing setup to manage the increased load when the number of concurrent queries exceeds 8. When the number of concurrent queries exceeds 8, the additional GPU is activated to distribute the processing, thereby maintaining a controlled response time. The additional GPU distributed the workload evenly, maintaining a stable mean response time of approximately 8 s, even during peak loads.
+When the number of concurrent queries surpasses the processing capacity of a single GPU, the system automatically engages a second GPU to distribute the computational load. In this load-balancing configuration, the average response time remains within acceptable limits even under peak concurrent load conditions that exceed the expected capacity. However, this configuration entails significant costs and poses challenges in terms of maintenance, particularly when addressing marginally higher anticipated average peak loads that require the deployment of a second GPU.
+Therefore, backend optimization reduced the GPU memory consumption and substantially improved the response time performance (Fig. 11c). GPU memory usage per additional session was reduced from 4 GB to 2.5 GB, representing a significant improvement in memory efficiency. Owing to this, the system was able to handle higher workloads without overloading the GPU, maintaining stable response times and improving scalability. These improvements significantly reduced the mean response time to 6.53 s, minimized memory spikes, and enhanced session management. As a result, the system did not need to use the second GPU, even under workloads of twice the peak traffic. In the broader context of real-time sign language recognition systems, response times ranging between 5 and 10 s are generally considered acceptable for interactive applications, particularly when complex video inputs and deep learning inference are involved. Systems such as those described in recent CSLR works using transformer and 3D-CNN models typically report similar or higher latencies owing to frame-by-frame processing and gloss alignment overhead. Given that ISL-CA achieves a mean response time of 6.53 s, even under a concurrent user load, the system operates well within real-time thresholds reported in the current SLR literature. Furthermore, its ability to handle up to 2 × the expected peak load without requiring secondary GPU activation illustrates a strong balance between responsiveness and cost efficiency, supporting deployment in scalable public service environments.
+The primary bottleneck identified was GPU memory saturation beyond eight concurrent queries, leading to temporary queuing delays, which were mitigated through load balancing and backend memory optimizations.
+
+Deployment and scalability
+We acknowledge that real-time ISL recognition via deep learning models can be computationally intensive. To mitigate performance issues in resource-constrained environments (e.g., mobile devices or edge devices), we optimize model inference by pruning redundant layers, using quantized model variants, and leveraging GPU acceleration when available. Preliminary load testing (section “Evaluation results”) also helped identify memory saturation thresholds, leading to the implementation of dynamic batching and queue management strategies to prevent system crashes or lags during high-demand periods.
+Memory Usage: Optimizations reduce the amount of GPU memory per session from 4 GB to 2.5 GB.Load Spike Handling: The system retained stability and responsiveness with up to 2 × expected peak load without invoking the second GPU due to memory optimization.Session Management: Queuing is FIFO with intelligent timeout handling and retry logic.
+Memory Usage: Optimizations reduce the amount of GPU memory per session from 4 GB to 2.5 GB.
+Load Spike Handling: The system retained stability and responsiveness with up to 2 × expected peak load without invoking the second GPU due to memory optimization.
+Session Management: Queuing is FIFO with intelligent timeout handling and retry logic.
+Scalability strategy
+The ISL-CA is designed as a modular, containerized system that supports scalability at multiple levels:
+Scalability aspectApproachUser LoadDynamic queue + Redis + load-balanced GPU backendsService DomainsJSON-based chat flow trees for plug-and-play service addition with answer video additionModel AdaptabilityContextual mapping (relationships based) + hybrid architecture supportInfrastructureCloud + On-prem hybrid with CDN, containerized with DockerGeographic ReachMobile/web-optimized frontend with Firebase CDN
+As usage increases, additional GPU nodes or cloud GPU instances can be seamlessly integrated through a Kubernetes-based load-balancing layer, ensuring high availability and fault tolerance.
+
+Discussion
+This work presents a novel, real-time Indian Sign Language Conversational Agent (ISL-CA) specifically designed for e-governance platforms. It integrates continuous sign language recognition with contextual response mapping and bidirectional ISL communication through video generation. The system addresses accessibility gaps for Deaf and Hard-of-Hearing users by combining engineering efficiency with linguistic inclusivity and has been evaluated under real-world deployment constraints. This study highlights the effectiveness of a context-aware, real-time ISL recognition system in enhancing the accessibility of DHH in e-governance. The key scientific contribution of this research lies in the fusion of deep learning-based continuous ISL recognition, domain-adaptive response flow mapping, and scalable real-time deployment. Unlike prior academic SLR systems that focus purely on classification, ISL-CA demonstrates end-to-end application relevance and addresses engineering–linguistic gaps through practical innovations.
+User feedback validated the system’s utility, with an average system usability score of 71.83, indicating above-average usability. The participants reported the system’s accuracy and navigation, but users who were less familiar with digital interfaces highlighted a longer learning. Enhancements, including additional tutorials and documentation, address these concerns, aligning the system with accessibility goals65,66. Three approaches to contextual response mapping, along with three hybrid CNN transformer-based models, were assessed to optimize system performance and user satisfaction. The combination of context-generalized response with suggestive options and Model 3 was the most suitable and was used in the live version of the government website. The chatbot achieved substantially lower WER values by enabling improved keyword predictions and providing users with the option to explain input, especially in use cases where the model alone would have struggled owing to unfamiliar terminology or signers. This demonstrates how important it is to combine sophisticated response flow techniques with sign recognition models to provide more precise and dependable chatbot interactions in sign language applications. Figure 12 illustrates and example of the reduction in WER with the additional recognition of the word ticket using the current context of ticket booking.
+Fig. 12WER improvement with contextual response information.
+WER improvement with contextual response information.
+The incorporation of response flow mapping methods reduced the word error rate (WER) across all the models, further enhancing the chatbot’s performance. In all the cases, the known signer—in the vocabulary cases—had higher accuracy, whereas the unknown signer—out of vocabulary was the most challenging. Studies suggest that real-time sign language recognition systems improve user satisfaction, particularly when they are integrated with feedback mechanisms for calibration and usability optimization67,Gaikwad & Admuthe, 2024). The railway services use the CGSF + Model-3, which attained an accuracy of 97.5% for known signers—in vocabulary. It had 90.0% accuracy even in difficult tests that included unknown signers and vocabulary signs.
+Advanced video compression, efficient GPU utilization, and CDN optimizations minimize latency and improve scalability. These efforts align with Sustainable Development Goal 10 by reducing inequalities through accessible digital technology. Challenges in performance also arise from the limited availability of comprehensive ISL datasets, which increase the vocabulary and regional variances of common vocabulary. To address these issues, larger, more diverse ISL datasets are needed. Generating synthetic datasets for underrepresented sign languages offers a promising solution to augment real datasets (Signapse.ai). The limited availability of Indian Sign Language (ISL) datasets presents challenges for model training and validation, echoing the broader challenges in developing sign language conversational agents (Yagishita et al., 2018). The findings from the SUS survey are preliminary and will be strengthened through larger-scale studies with broader participant diversity in future work.
+Advances in sign language recognition systems have the potential to transform digital accessibility. These technologies address communication barriers for DHH individuals and provide practical solutions for integrating accessibility into e-governance services. The following implications outline how these systems can create more inclusive digital ecosystems.
+Global adaptability: Sign language recognition systems must support a wide variety of sign languages, reflecting their linguistic diversity. Regional and dialectal variations in signs are common and require adaptable frameworks. Systems that dynamically learn from new signers and incorporate local variations can ensure usability across national and regional contexts. Flexibility in design is essential to make these systems relevant globally, particularly for underrepresented sign languages in regions such as Africa, Southeast Asia, and Latin America.
+Scalability: Lightweight and efficient models are critical for scalability. Real-time recognition systems should operate on devices with limited computational resources, such as smartphones or low-cost edge devices. These features make them viable for rural and underserved areas where high-end infrastructure is unavailable. Scalability ensures that even users in low-resource settings can benefit from accessible e-governance services without compromising performance or reliability.
+Integration with multilingual and multimodal platforms: Multilingual and multimodal capabilities are key to improving the user experience. Systems should provide seamless transitions between sign languages, spoken languages, and text outputs. Combining gesture recognition with text-to-speech technologies allows for greater inclusivity in multilingual contexts. For example, users in diverse regions can switch between sign language and other modes of communication depending on their needs, enhancing accessibility for mixed-language environments.
+Development of collaborative and standardized datasets: Developing inclusive datasets through collaboration with the Deaf community and signing linguistic experts ensures cultural relevance. These datasets should reflect the diversity of signing styles, environments, and user demographics. Synthetic data generation can address gaps in underrepresented signs. Policymakers should fund and incentivize researchers to create standardized datasets for broader applicability.
+​​For nationwide adoption, real-time inference must remain viable on low-cost smartphones or edge devices, complemented by subsidized broadband. Government incentives should underwrite the creation of standardized regional datasets and defray end-user hardware costs, thereby aligning accessibility mandates with sustainable infrastructure development.
+Expansion across public service domains: Sign language conversational agents can be extended beyond e-governance to healthcare, education, public transportation, and emergency services. In healthcare, they can assist in patient communication and accessibility during consultations. In education, they can enable real-time classroom interactions for DHH students. Similarly, these systems can improve access to legal services, public transportation, and emergency response systems. Expanding their applications ensures that individuals with communication barriers can fully participate in public life. Policies mandating accessibility in public services can accelerate the adoption of such technologies.
+The product has limitations that need attention for future improvements. The system vocabulary is limited primarily to queries and the vocabulary of the specific domain. It is trained with the standardized Indian Sign Language (ISL) and hence needs additional training in regional variations of the sign. However, in some instances, the models are able to understand queries with regional variations and out-of-vocabulary while considering the context of the remaining gloss terms.
+The current research has laid a foundational framework for developing and accessing an ISL-CA designed to increase accessibility in e-governance services. However, the complexity of creating a universally accessible CA is amplified by India’s diverse linguistic and cultural landscape, including the various dialects within ISL. The following future work is planned in light of the identified challenges and limitations.
+Expanding datasets with regional and contextual variations to improve robustness.Updating transformer models with novel preprocessing and postprocessing techniques for higher recognition accuracy.Extending the system to support additional e-governance services.Extensive usability studies with the DHH community are needed to refine the design and improve accessibility.Application of ISL recognition to other domains, such as feedback in educationVideo generation of the ISL to provide a complete autonomous ISL communication system.Targeted data augmentation and community-driven data expansion strategies to address underrepresented regional and less common signs.Further optimizations, such as model distillation, edge-compatible lightweight architectures (e.g., MobileNet variants), and adaptive inference strategies, will be explored to enhance real-time performance across diverse hardware configurations.
+Expanding datasets with regional and contextual variations to improve robustness.
+Updating transformer models with novel preprocessing and postprocessing techniques for higher recognition accuracy.
+Extending the system to support additional e-governance services.
+Extensive usability studies with the DHH community are needed to refine the design and improve accessibility.
+Application of ISL recognition to other domains, such as feedback in education
+Video generation of the ISL to provide a complete autonomous ISL communication system.
+Targeted data augmentation and community-driven data expansion strategies to address underrepresented regional and less common signs.
+Further optimizations, such as model distillation, edge-compatible lightweight architectures (e.g., MobileNet variants), and adaptive inference strategies, will be explored to enhance real-time performance across diverse hardware configurations.
+This research has important ramifications for digital inclusion. Other sign language-based systems around the world, especially in areas with underserved DHH populations, can use the ISL-CA framework as a model. Future research will investigate integration with multilingual speech and text systems, cooperation with regional ISL dialect communities to improve linguistic diversity, and the creation of synthetic data to supplement ISL datasets. In line with national accessibility laws and the UN Sustainable Development Goals, these guidelines seek to make e-governance widely available and expand its applicability to the fields of healthcare, education, and law.
+
+Implications for practice and policy
+Advances in sign language recognition systems have the potential to transform digital accessibility. These technologies address communication barriers for DHH individuals and provide practical solutions for integrating accessibility into e-governance services. The following implications outline how these systems can create more inclusive digital ecosystems.
+Global adaptability: Sign language recognition systems must support a wide variety of sign languages, reflecting their linguistic diversity. Regional and dialectal variations in signs are common and require adaptable frameworks. Systems that dynamically learn from new signers and incorporate local variations can ensure usability across national and regional contexts. Flexibility in design is essential to make these systems relevant globally, particularly for underrepresented sign languages in regions such as Africa, Southeast Asia, and Latin America.
+Scalability: Lightweight and efficient models are critical for scalability. Real-time recognition systems should operate on devices with limited computational resources, such as smartphones or low-cost edge devices. These features make them viable for rural and underserved areas where high-end infrastructure is unavailable. Scalability ensures that even users in low-resource settings can benefit from accessible e-governance services without compromising performance or reliability.
+Integration with multilingual and multimodal platforms: Multilingual and multimodal capabilities are key to improving the user experience. Systems should provide seamless transitions between sign languages, spoken languages, and text outputs. Combining gesture recognition with text-to-speech technologies allows for greater inclusivity in multilingual contexts. For example, users in diverse regions can switch between sign language and other modes of communication depending on their needs, enhancing accessibility for mixed-language environments.
+Development of collaborative and standardized datasets: Developing inclusive datasets through collaboration with the Deaf community and signing linguistic experts ensures cultural relevance. These datasets should reflect the diversity of signing styles, environments, and user demographics. Synthetic data generation can address gaps in underrepresented signs. Policymakers should fund and incentivize researchers to create standardized datasets for broader applicability.
+​​For nationwide adoption, real-time inference must remain viable on low-cost smartphones or edge devices, complemented by subsidized broadband. Government incentives should underwrite the creation of standardized regional datasets and defray end-user hardware costs, thereby aligning accessibility mandates with sustainable infrastructure development.
+Expansion across public service domains: Sign language conversational agents can be extended beyond e-governance to healthcare, education, public transportation, and emergency services. In healthcare, they can assist in patient communication and accessibility during consultations. In education, they can enable real-time classroom interactions for DHH students. Similarly, these systems can improve access to legal services, public transportation, and emergency response systems. Expanding their applications ensures that individuals with communication barriers can fully participate in public life. Policies mandating accessibility in public services can accelerate the adoption of such technologies.
+
+Limitations
+The product has limitations that need attention for future improvements. The system vocabulary is limited primarily to queries and the vocabulary of the specific domain. It is trained with the standardized Indian Sign Language (ISL) and hence needs additional training in regional variations of the sign. However, in some instances, the models are able to understand queries with regional variations and out-of-vocabulary while considering the context of the remaining gloss terms.
+
+Future work
+The current research has laid a foundational framework for developing and accessing an ISL-CA designed to increase accessibility in e-governance services. However, the complexity of creating a universally accessible CA is amplified by India’s diverse linguistic and cultural landscape, including the various dialects within ISL. The following future work is planned in light of the identified challenges and limitations.
+Expanding datasets with regional and contextual variations to improve robustness.Updating transformer models with novel preprocessing and postprocessing techniques for higher recognition accuracy.Extending the system to support additional e-governance services.Extensive usability studies with the DHH community are needed to refine the design and improve accessibility.Application of ISL recognition to other domains, such as feedback in educationVideo generation of the ISL to provide a complete autonomous ISL communication system.Targeted data augmentation and community-driven data expansion strategies to address underrepresented regional and less common signs.Further optimizations, such as model distillation, edge-compatible lightweight architectures (e.g., MobileNet variants), and adaptive inference strategies, will be explored to enhance real-time performance across diverse hardware configurations.
+Expanding datasets with regional and contextual variations to improve robustness.
+Updating transformer models with novel preprocessing and postprocessing techniques for higher recognition accuracy.
+Extending the system to support additional e-governance services.
+Extensive usability studies with the DHH community are needed to refine the design and improve accessibility.
+Application of ISL recognition to other domains, such as feedback in education
+Video generation of the ISL to provide a complete autonomous ISL communication system.
+Targeted data augmentation and community-driven data expansion strategies to address underrepresented regional and less common signs.
+Further optimizations, such as model distillation, edge-compatible lightweight architectures (e.g., MobileNet variants), and adaptive inference strategies, will be explored to enhance real-time performance across diverse hardware configurations.
+This research has important ramifications for digital inclusion. Other sign language-based systems around the world, especially in areas with underserved DHH populations, can use the ISL-CA framework as a model. Future research will investigate integration with multilingual speech and text systems, cooperation with regional ISL dialect communities to improve linguistic diversity, and the creation of synthetic data to supplement ISL datasets. In line with national accessibility laws and the UN Sustainable Development Goals, these guidelines seek to make e-governance widely available and expand its applicability to the fields of healthcare, education, and law.
+
+Conclusion
+The key contributions of this research are the development of a scalable, real-time continuous ISL recognition architecture, the creation of a comprehensive, domain-specific ISL video dataset, the integration of a hybrid CNN-transformer model, and the introduction of context-aware response mapping. This research addressed the challenges outlined in the research questions, demonstrating how real-time continuous ISL recognition enhances accessibility and autonomy for India’s DHH community in e-governance. By integrating a hybrid CNN-transformer architecture with contextual response mapping, the ISL-CA effectively managed spatial–temporal complexities and improved accuracy for complex queries. The system’s context-aware approach and user-centered design, validated through usability studies, improved adaptability and user satisfaction by aligning responses with linguistic and contextual requirements. These advancements highlight the potential to bridge communication gaps and enable accessible services for DHHs. Additionally, this research reinforces the alignment of advanced technological solutions with societal goals, particularly in promoting equality and accessibility in digital governance.

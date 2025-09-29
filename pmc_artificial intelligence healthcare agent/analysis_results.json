@@ -1,0 +1,259 @@
+[
+  {
+    "status": "success",
+    "file": "pmc_artificial intelligence healthcare agent\\PMC12463336.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究评估了一款基于性别的女性吸烟戒断移动健康应用程序的可接受性和可行性，旨在通过性别敏感的内容提高女性戒烟成功率。",
+        "research_question": "一款针对女性特定需求设计的mHealth戒烟应用在真实世界中是否具有良好的可接受性和可行性？",
+        "innovation": "开发并测试了一款专门针对女性在戒烟过程中面临的性别特异性挑战（如情绪调节、体重控制、社会压力）的mHealth应用，填补了现有数字干预措施中性别差异化设计的空白。",
+        "pico": {
+          "population": "有戒烟意愿的成年女性吸烟者",
+          "intervention": "使用一款性别敏感的mHealth戒烟应用程序进行为期数周的戒烟干预",
+          "comparator": "N/A",
+          "outcome": "应用的可接受性（用户满意度、使用行为）和可行性（参与率、依从性、初步戒烟效果）"
+        }
+      },
+      "research_design": "混合方法研究（Mixed Methods Approach）",
+      "primary_outcomes": [
+        "应用的可接受性（通过问卷和定性访谈评估）",
+        "干预的可行性（包括招募率、保留率、使用依从性）"
+      ],
+      "datasets": [
+        {
+          "name": "女性吸烟者可行性测试队列",
+          "description": "参与mHealth戒烟应用测试的一组有戒烟意愿的女性吸烟者，用于评估应用的可接受性和可行性",
+          "data_type": "患者数据",
+          "size": "n=30",
+          "source": "单中心招募，具体机构未明确说明",
+          "time_range": "N/A",
+          "inclusion_criteria": "成年女性、当前吸烟者、有戒烟意愿、能够使用智能手机",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "中位年龄或范围未明确，但为成年女性",
+            "gender": "100% 女性",
+            "disease_stage": "N/A",
+            "other": "可能包括面临压力、情绪管理或体重控制等戒烟障碍的女性"
+          },
+          "data_features": "结合定量使用日志数据（如登录频率、功能使用）与定性访谈和问卷数据",
+          "availability": "原始数据未公开，研究描述发表于JMIR Human Factors",
+          "primary_endpoint": "应用的可接受性和可行性"
+        }
+      ],
+      "medical_area": "公共卫生与预防医学"
+    },
+    "metadata": {
+      "pmcid": "PMC12463336",
+      "title": "Testing the Acceptability and Feasibility of a Gender-Informed Smoking Cessation mHealth App for Women: Mixed Methods Approach",
+      "journal": "JMIR Human Factors",
+      "pub_date": "2025-09-25"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_artificial intelligence healthcare agent\\PMC12464570.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本综述探讨了CRISPR/Cas系统在分子诊断中的分子机制、临床有效性以及向床旁检测转化的挑战，重点在于其对病原体的高灵敏度和快速检测能力。",
+        "research_question": "CRISPR/Cas技术如何通过其分子机制实现对病原体（病毒、细菌、真菌）的高效诊断？与传统方法相比其临床效能如何？如何克服其在实际应用中的转化障碍？",
+        "innovation": "系统总结了CRISPR诊断技术的最新进展，包括无扩增检测和人工智能整合等前沿创新；强调了Cas12a等效应蛋白的反式切割活性在诊断中的关键作用，并对比分析了其相对于PCR等传统方法的优势与局限。",
+        "pico": {
+          "population": "N/A",
+          "intervention": "CRISPR/Cas-based diagnostic technologies",
+          "comparator": "Traditional diagnostic methods (e.g., PCR, culture, immunological assays)",
+          "outcome": "Sensitivity, specificity, speed, cost-effectiveness, and feasibility in resource-limited settings"
+        }
+      },
+      "research_design": "Narrative review",
+      "primary_outcomes": [
+        "Diagnostic sensitivity and specificity of CRISPR-based methods",
+        "Time-to-result and usability in point-of-care settings"
+      ],
+      "datasets": [
+        {
+          "name": "N/A",
+          "description": "The paper is a review article and does not present original clinical or experimental datasets. It synthesizes findings from multiple studies on CRISPR diagnostics.",
+          "data_type": "Literature-derived evidence (summary of preclinical and clinical studies)",
+          "size": "N/A",
+          "source": "Published scientific literature (cited studies across various institutions and databases)",
+          "time_range": "N/A",
+          "inclusion_criteria": "N/A",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "Focus on infectious disease diagnostics using CRISPR technologies"
+          },
+          "data_features": "Aggregated data from peer-reviewed studies on CRISPR diagnostics for pathogens including viruses (e.g., SARS-CoV-2, Ebola), bacteria, and fungi",
+          "availability": "Data are available through cited references and public repositories such as PubMed Central (PMC12464570)",
+          "primary_endpoint": "Diagnostic accuracy and translational readiness of CRISPR-based platforms"
+        }
+      ],
+      "medical_area": "Infectious Disease Diagnostics / Molecular Medicine"
+    },
+    "metadata": {
+      "pmcid": "PMC12464570",
+      "title": "CRISPR‐driven diagnostics: Molecular mechanisms, clinical efficacy and translational challenges",
+      "journal": "Clinical and Translational Medicine",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_artificial intelligence healthcare agent\\PMC12475113.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本文提出并发布了一个包含23个经过精细整理的多模态AI就绪数据集（TrialBench），用于支持临床试验关键事件预测的AI研究。",
+        "research_question": "如何克服临床试验中因数据复杂性和医学专业知识门槛高而导致AI应用受限的问题，从而提升AI在临床试验设计中的预测能力？",
+        "innovation": "首次系统性地构建了涵盖8类关键预测任务、23个多模态AI-ready数据集的公开资源，并提供了标准化验证方法，显著降低了AI研究人员进入临床试验预测领域的门槛。",
+        "pico": {
+          "population": "N/A",
+          "intervention": "N/A",
+          "comparator": "N/A",
+          "outcome": "N/A"
+        }
+      },
+      "research_design": "数据集构建与方法学描述（非传统临床研究设计）",
+      "primary_outcomes": [
+        "临床试验持续时间预测",
+        "患者脱落率/事件预测",
+        "严重不良事件预测",
+        "死亡事件预测",
+        "试验批准结果预测",
+        "试验失败原因分类",
+        "药物剂量预测",
+        "入组标准设计建议"
+      ],
+      "datasets": [
+        {
+          "name": "TrialBench",
+          "description": "一个综合性的多模态AI-ready数据集集合，包含23个子数据集，覆盖临床试验设计中的8项关键预测任务。",
+          "data_type": "临床试验数据",
+          "size": "n=23 datasets (具体样本量未明确提及)",
+          "source": "公共临床试验数据库（如ClinicalTrials.gov等）经人工整理和结构化处理",
+          "time_range": "N/A",
+          "inclusion_criteria": "纳入完成或有完整记录的临床试验，涵盖多个疾病领域和试验阶段",
+          "exclusion_criteria": "信息不完整、无法结构化的试验被排除",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "涵盖多种疾病阶段（根据各试验而定）",
+            "other": "包括Phase 1至Phase 4临床试验；涉及多种治疗领域（如肿瘤、神经、心血管等）"
+          },
+          "data_features": "多模态输入特征，包括文本型试验描述、结构化变量（如样本量、适应症、干预类型）、时间序列监测数据、安全性报告等；已完成清洗、标注和格式标准化",
+          "availability": "公开可用，可通过指定DOI访问（DOI: 10.1038/s41597-025-05680-8）",
+          "primary_endpoint": "8类预测任务的标签：试验时长、脱落率、SAE、死亡、批准结果、失败原因、推荐剂量、入排标准设计"
+        }
+      ],
+      "medical_area": "临床研究方法学 / 医疗人工智能 / 药物开发"
+    },
+    "metadata": {
+      "pmcid": "PMC12475113",
+      "title": "TrialBench: Multi-Modal AI-Ready Datasets for Clinical Trial Prediction",
+      "journal": "Scientific Data",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_artificial intelligence healthcare agent\\PMC12475242.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究提出一个名为MultiD4CAD的多模态数据集，整合冠状动脉CT血管造影（CCTA）图像中的脂肪组织分割与临床生物标志物，用于冠心病（CAD）分析和预测模型开发。",
+        "research_question": "如何构建一个包含高质量影像和临床特征的多模态数据集，以支持基于放射组学和深度学习的冠心病预测模型研究？",
+        "innovation": "首次公开提供包含经验证的EAT和PAT脂肪组织分割、临床生物标志物及CAD标签的多模态数据集，可用于监督学习、分割、分类和放射组学研究。",
+        "pico": {
+          "population": "疑似冠心病患者",
+          "intervention": "使用CCTA获取EAT和PAT脂肪组织影像并提取临床生物标志物",
+          "comparator": "N/A",
+          "outcome": "建立可用于CAD预测的多模态数据集，并揭示影像特征、生物标志物与CAD状态之间的相关性"
+        }
+      },
+      "research_design": "观察性研究",
+      "primary_outcomes": [
+        "EAT和PAT脂肪组织在CCTA中的精确分割标注",
+        "临床生物标志物与CAD状态之间的关联性"
+      ],
+      "datasets": [
+        {
+          "name": "MultiD4CAD",
+          "description": "一个针对疑似冠心病患者的多模态数据集，包含冠状动脉CT血管造影（CCTA）图像中获得的EAT（心外膜脂肪）和PAT（冠周脂肪）组织分割结果，以及与CAD相关的临床生物标志物。",
+          "data_type": "影像数据、临床数据",
+          "size": "N/A",
+          "source": "N/A",
+          "time_range": "N/A",
+          "inclusion_criteria": "疑似冠心病患者，接受CCTA检查并具备完整临床资料",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "包含CAD疾病标签，支持监督学习任务"
+          },
+          "data_features": "包含经过验证的EAT和PAT分割掩码、CT衰减值特征、临床生物标志物（如血脂、炎症指标等），适用于放射组学和深度学习建模",
+          "availability": "该数据集已发表于Scientific Data，可通过指定DOI访问（https://doi.org/10.1038/s41597-025-05743-w）",
+          "primary_endpoint": "CAD状态标签（有/无CAD），用于监督学习建模"
+        }
+      ],
+      "medical_area": "心血管病学"
+    },
+    "metadata": {
+      "pmcid": "PMC12475242",
+      "title": "MultiD4CAD: Multimodal Dataset composed of CT and Clinical Features for Coronary Artery Disease Analysis",
+      "journal": "Scientific Data",
+      "pub_date": "2025-09-26"
+    }
+  },
+  {
+    "status": "success",
+    "file": "pmc_artificial intelligence healthcare agent\\PMC12475093.txt",
+    "analysis": {
+      "core_idea": {
+        "one_sentence": "本研究提出了一种基于视觉Transformer的实时印度手语（ISL）对话代理系统，旨在通过支持连续手势识别和上下文感知响应，提升听障人士在电子政务中的数字可及性。",
+        "research_question": "如何构建一个高精度、低延迟、可扩展的印度手语对话系统，以实现听障用户与政府电子服务之间的无障碍实时交互？",
+        "innovation": "1. 首次将视觉Transformer与CNN结合用于ISL连续手势识别；2. 构建了面向电子政务领域的专用ISL视频数据集；3. 提出动态上下文-响应映射引擎以处理模糊输入；4. 实现端到端的实时ISL对话系统并集成于铁路政务服务场景。",
+        "pico": {
+          "population": "印度聋哑及听力障碍（DHH）人群，特别是依赖印度手语（ISL）进行交流的个体",
+          "intervention": "部署基于Vision Transformer的ISL对话代理系统（ISL-CA），提供实时手语识别与服务响应",
+          "comparator": "N/A",
+          "outcome": "系统准确率、平均响应时间、系统可用性评分（SUS）以及用户满意度"
+        }
+      },
+      "research_design": "技术开发与系统评估研究（含实验室测试与 usability study）",
+      "primary_outcomes": [
+        "识别准确率（97.5%）",
+        "平均响应时间（6.53秒）",
+        "系统可用性评分（SUS = 71.83）"
+      ],
+      "datasets": [
+        {
+          "name": "Domain-specific ISL Video Dataset",
+          "description": "一个专为电子政务领域构建的印度手语视频数据集，涵盖孤立词、短语及完整句子级别的手语表达，涉及铁路服务相关查询内容",
+          "data_type": "视频数据",
+          "size": "n=未明确说明（文中未提供具体样本数量）",
+          "source": "研究团队自行采集",
+          "time_range": "N/A",
+          "inclusion_criteria": "能够使用印度手语进行表达的志愿者，涵盖不同年龄、性别和地域背景",
+          "exclusion_criteria": "N/A",
+          "key_characteristics": {
+            "age": "N/A",
+            "gender": "N/A",
+            "disease_stage": "N/A",
+            "other": "包含多样化的签名风格、光照条件和背景环境，模拟真实使用场景"
+          },
+          "data_features": "视频帧预处理后输入混合CNN-ViT架构；标注内容包括手势序列、语义标签和上下文意图；支持连续识别而非仅孤立词汇",
+          "availability": "未公开说明是否公开共享",
+          "primary_endpoint": "手势动作的时序边界标注与语义类别标注"
+        }
+      ],
+      "medical_area": "康复医学与数字健康（辅助技术方向）"
+    },
+    "metadata": {
+      "pmcid": "PMC12475093",
+      "title": "Vision transformer-powered conversational agent for real-time Indian Sign Language e-governance accessibility",
+      "journal": "Scientific Reports",
+      "pub_date": "2025-09-26"
+    }
+  }
+]
